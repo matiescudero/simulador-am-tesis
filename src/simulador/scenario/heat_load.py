@@ -117,11 +117,28 @@ def build_agents(walkers: pd.DataFrame,
     agents['shade_frac'] = (agents['shade_route'].fillna(0.0).clip(0, 1)
                             if 'shade_route' in agents.columns else 0.0)
 
-    # Enfriamiento NDVI: reducción aditiva de WBGT (°C) para la ruta del agente
+    # Enfriamiento NDVI: reducción aditiva de WBGT (°C) para la ruta del agente. Con temperatura
+    # del aire por agente (uhi_mode='field') se desactiva: ni las estaciones SINCA ni Heat Watch
+    # muestran enfriamiento del aire por vegetación a escala de barrio.
     ndvi_n = ((agents['ndvi_route'] - ndvi_min) / (ndvi_max - ndvi_min + 1e-9)).clip(0, 1)
-    agents['ndvi_cooling'] = config.ndvi_alpha * ndvi_n
+    agents['ndvi_cooling'] = (0.0 if config.uhi_mode == 'field' else config.ndvi_alpha) * ndvi_n
 
-    agents['wbgt_umbral'] = config.wbgt_umbral_base - agents[phys_key].map(delta_map).fillna(0.0)
+    # Anomalía del predictor espacial a lo largo de la ruta (altitud − referencia, m)
+    if config.uhi_mode == 'field':
+        if 'uhi_x' not in agents.columns:
+            raise ValueError("uhi_mode='field' requiere la columna uhi_x en walkers")
+        agents['uhi_x'] = agents['uhi_x'].fillna(0.0)
+
+    if config.threshold_mode == 'niosh':
+        # Límite de alerta NIOSH según el gasto metabólico de la caminata de cada agente, menos la
+        # reducción por la menor tolerancia de los adultos mayores (ver SimConfig).
+        v_ms = agents['walk_speed_m_min'].to_numpy(dtype=float) / 60.0
+        M = config.niosh_body_mass_kg * (config.niosh_rest_w_per_kg + config.niosh_walk_cost_j_kg_m * v_ms)
+        agents['wbgt_umbral'] = 59.9 - 14.1 * np.log10(M) - config.older_adult_decrement
+    elif config.threshold_mode == 'delta':
+        agents['wbgt_umbral'] = config.wbgt_umbral_base - agents[phys_key].map(delta_map).fillna(0.0)
+    else:
+        raise ValueError(f'threshold_mode desconocido: {config.threshold_mode!r}')
 
     # Estado dinámico
     agents['status']            = 'en_casa'
@@ -204,14 +221,39 @@ def _run_day(agents: pd.DataFrame,
 
     `wbgt_profile` puede ser 1D (un solo perfil, sin sombra) o (2, n_steps)
     sol/sombra: el WBGT de cada agente es la mezcla según su `shade_frac`.
+    Con isla de calor (uhi_mode='field') es (n_desfases, 2, n_steps): cada agente
+    interpola entre desfases según δ = sesgo[h] + β[h] × uhi_x.
     """
-    prof = np.atleast_2d(np.asarray(wbgt_profile, dtype=float))
-    if prof.shape[1] < config.n_steps:
+    raw = np.asarray(wbgt_profile, dtype=float)
+    uhi = raw.ndim == 3
+    prof = raw if uhi else np.atleast_2d(raw)
+    if prof.shape[-1] < config.n_steps:
         raise ValueError(
-            f'wbgt_profile tiene {prof.shape[1]} valores; '
+            f'wbgt_profile tiene {prof.shape[-1]} valores; '
             f'se necesitan al menos {config.n_steps}.')
-    sun_prof = prof[0]
-    shade_prof = prof[1] if prof.shape[0] > 1 else prof[0]
+    if uhi:
+        offs = config.uhi_offsets
+        if len(offs) != prof.shape[0]:
+            raise ValueError(f'wbgt_profile trae {prof.shape[0]} desfases; config espera {len(offs)}')
+        xfield = agents['uhi_x'].to_numpy(dtype=float)
+        beta = np.asarray(config.uhi_beta_by_hour, dtype=float)
+        bias = np.asarray(config.uhi_bias_by_hour, dtype=float)
+        sun_prof, shade_prof = prof[len(offs) // 2, 0], prof[len(offs) // 2, 1]   # desfase 0 (no se usa)
+    else:
+        sun_prof = prof[0]
+        shade_prof = prof[1] if prof.shape[0] > 1 else prof[0]
+
+    def wbgt_of(idx, s):
+        """WBGT efectivo (sol/sombra mezclado) de los agentes idx en el paso s."""
+        if not uhi:
+            sun_now = sun_prof[s]
+            return sun_now + shade[idx] * (shade_prof[s] - sun_now)
+        h = ((config.day_start_min + s * config.step_min) // 60) % 24
+        pos = np.clip((bias[h] + beta[h] * xfield[idx] - offs[0]) / (offs[1] - offs[0]), 0, len(offs) - 1.000001)
+        i0 = pos.astype(int); f = pos - i0
+        sun = prof[i0, 0, s] * (1 - f) + prof[i0 + 1, 0, s] * f
+        sh = prof[i0, 1, s] * (1 - f) + prof[i0 + 1, 1, s] * f
+        return sun + shade[idx] * (sh - sun)
     code = {name: i for i, name in enumerate(_STATUS)}
     status  = agents['status'].map(code).to_numpy(dtype=np.int8)
     dep     = agents['departure_step'].to_numpy()
@@ -226,24 +268,43 @@ def _run_day(agents: pd.DataFrame,
     heat    = agents['heat_load'].to_numpy(dtype=float).copy()
     arrival = agents['arrival_step'].to_numpy().copy()
 
+    # Métricas de exposición del día (sin arrastre): grados-minuto sobre una grilla de umbrales
+    # absolutos de WBGT, minutos caminando y WBGT medio mientras camina (config.exposure_thresholds).
+    thr = np.asarray(config.exposure_thresholds, dtype=float)
+    track = thr.size > 0
+    if track:
+        dm = np.zeros((len(agents), thr.size))
+        wsum = np.zeros(len(agents))
+        wmin = np.zeros(len(agents))
+
+    def accumulate(idx, s):
+        we = wbgt_of(idx, s) - cooling[idx]
+        heat[idx] += np.maximum(0.0, we - umbral[idx]) * config.step_min
+        if track:
+            dm[idx] += np.maximum(0.0, we[:, None] - thr[None, :]) * config.step_min
+            wsum[idx] += we * config.step_min
+            wmin[idx] += config.step_min
+
     def write_back():
         agents['status'] = _STATUS[status]
         agents['distance_traveled'] = dist
         agents['heat_load'] = heat
         agents['arrival_step'] = arrival
         agents['risk_level'] = classify_risk(heat, config)
+        if track:
+            for k, t in enumerate(thr):
+                agents[f'dm_{t:.1f}'] = dm[:, k]
+            agents['walk_min'] = wmin
+            agents['wbgt_walk_mean'] = np.where(wmin > 0, wsum / np.maximum(wmin, 1e-9), np.nan)
 
     snapshots = []
     for s in range(config.n_steps):
-        sun_now = float(sun_prof[s])
-        shade_gap = float(shade_prof[s]) - sun_now
-
         status[(status == _HOME) & (dep == s)] = _WALK
 
         idx = np.flatnonzero(status == _WALK)
         if idx.size:
             dist[idx] += np.minimum(speed[idx], route[idx] - dist[idx])
-            heat[idx] += np.maximum(0.0, (sun_now + shade[idx] * shade_gap - cooling[idx]) - umbral[idx]) * config.step_min
+            accumulate(idx, s)
             arrived = idx[dist[idx] >= route[idx]]
             status[arrived] = _DEST
             arrival[arrived] = s
@@ -256,7 +317,7 @@ def _run_day(agents: pd.DataFrame,
         idx = np.flatnonzero(status == _RET)
         if idx.size:
             dist[idx] += np.minimum(speed[idx], route[idx] - dist[idx])
-            heat[idx] += np.maximum(0.0, (sun_now + shade[idx] * shade_gap - cooling[idx]) - umbral[idx]) * config.step_min
+            accumulate(idx, s)
             status[idx[dist[idx] >= route[idx]]] = _DONE
 
         if snapshot_every and s % snapshot_every == 0:

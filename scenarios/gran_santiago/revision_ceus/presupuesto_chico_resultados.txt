@@ -1,0 +1,22 @@
+Carga evitada (%) por regla y presupuesto (M0, principal, días de prueba):
+km                    20    100   200   400
+rule                                       
+flujo                0.94  3.33  5.61  9.29
+simulador_principal  0.93  3.31  5.59  9.26
+hyb_l1               0.90  3.20  5.43  9.01
+hyb_l3               0.86  2.96  5.03  8.35
+hyb_l10              0.80  2.83  4.67  7.78
+SR_pop_250           0.17  0.69  1.27  2.35
+SR_heat_250          0.15  0.66  1.19  2.18
+SR_vuln_250          0.15  0.65  1.23  2.24
+SR_pop_100           0.12  0.56  1.06  2.01
+SR_vuln_100          0.11  0.50  0.97  1.83
+SR_heat_100          0.08  0.46  0.91  1.76
+sin_arboles          0.08  0.39  0.76  1.50
+aleatorio_3          0.07  0.32  0.63  1.28
+aleatorio_1          0.06  0.33  0.65  1.28
+estatico             0.06  0.43  0.88  1.71
+vulnerabilidad       0.06  0.32  0.68  1.46
+aleatorio_2          0.06  0.31  0.64  1.28
+
+20 km: flujo 0.94 | mejor residencial (SR_pop_250) 0.17 | índice zonal 0.06 | flujo / mejor rival = 5.7×

@@ -36,3 +36,44 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# ── Datos sensibles o pesados: NUNCA al repositorio público (agregado 2026-10-01) ──
+# Registros de salud DEIS (defunciones, egresos, urgencias)
+data/egresos/
+# Microdatos EOD con coordenadas de hogares / viajes
+data/processed/eod2012_viajes_a_pie_60mas_observados.csv
+# Fuentes externas pesadas o sin licencia de redistribución
+data/raw/heatwatch/
+data/raw/sinca/
+data/raw/era5/
+data/raw/canopy_meta/
+data/raw/lst_*.tif
+data/raw/ndvi_*.tif
+data/raw/sii/
+data/raw/establecimientos_minsal/
+data/raw/overture_*.parquet
+data/processed/canopy/*.tif
+# Capas invariantes y salidas de simulación (reproducibles)
+artifacts/
+scenarios/gran_santiago/validacion_v2/*.parquet
+scenarios/gran_santiago/banco_*/vectors/
+cache/
+
+# Heat Watch derived cells (third-party data, no redistribution licence)
+scenarios/gran_santiago/banco_v7/benchmark_unified/hw_cells*.csv
+
+# CEUS revision: DEM and generated mobility layers
+data/raw/srtm_*.tif
+scenarios/gran_santiago/revision_ceus/mob_*/
+scenarios/gran_santiago/revision_ceus/eval/
+scenarios/gran_santiago/revision_ceus/train/
+scenarios/gran_santiago/revision_ceus/delta/
+
+# ── Salidas pesadas de simulación y análisis (reproducibles con los scripts; agregado 2026-10-23) ──
+scenarios/**/*.parquet
+scenarios/**/*.npy
+scenarios/**/*.pkl
+scenarios/**/*.log
+scenarios/**/*.tmp
+# Redes peatonales OSM (>50 MB; se regeneran con los notebooks 0.x)
+data/raw/*.graphml

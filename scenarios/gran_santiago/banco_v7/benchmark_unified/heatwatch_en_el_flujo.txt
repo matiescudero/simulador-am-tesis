@@ -1,0 +1,51 @@
+### P1
+== am (estaciones 6–7 h) | r(HW, estaciones)=+0.38  r(altitud, estaciones)=-0.37  r(HW, altitud)=-0.68
+   RMSE LOSO: sin nada 0.94 | altitud −6,5 fija 0.93 | HW pendiente 1 1.04 | HW pendiente ajustada 1.00
+   D16:+1.2/-0.6  D15:-0.4/+0.0  D18:-0.4/+0.6  D27:-0.1/+0.0  D13:-1.0/-1.8  D17:-1.2/+0.1  D12:+0.3/-0.3  D11:+1.4/+1.2  D14:+0.0/+0.6   (estación/HW, anomalías)
+== af (estaciones 15–16 h) | r(HW, estaciones)=+0.42  r(altitud, estaciones)=-0.77  r(HW, altitud)=-0.61
+   RMSE LOSO: sin nada 1.04 | altitud −6,5 fija 0.67 | HW pendiente 1 0.96 | HW pendiente ajustada 1.11
+   D16:+1.1/-0.5  D15:+0.2/+0.8  D18:+0.5/+0.7  D27:-1.6/-1.0  D13:-1.5/-0.3  D17:-0.2/+0.3  D12:+0.8/-0.2  D11:+0.9/+0.1  D14:-0.1/+0.1   (estación/HW, anomalías)
+   CRITERIO: HW (pendiente 1) mejor que altitud en la tarde → NO: altitud se mantiene principal
+== pm (estaciones 19–20 h) | r(HW, estaciones)=+0.42  r(altitud, estaciones)=-0.59  r(HW, altitud)=-0.51
+   RMSE LOSO: sin nada 0.96 | altitud −6,5 fija 0.78 | HW pendiente 1 0.94 | HW pendiente ajustada 1.01
+   D16:+1.2/-0.8  D15:+0.2/+1.0  D18:+0.4/+1.0  D27:-1.3/-0.7  D13:-0.7/-0.4  D17:-1.2/-0.7  D12:+0.4/-0.1  D11:+0.9/+0.5  D14:+0.1/+0.2   (estación/HW, anomalías)
+### P2
+raster copa (14728, 14731) uint8 nodata 255.0
+puntos: 21658, celdas de 1 km: 478, copa 50 m media 0.069 (p5–p95 0.00–0.23)
+[PRINCIPAL] copa en ~50 m: -0.56 °C por 100% de copa  [IC 95%: -0.89, -0.22]  | altitud dentro de celda -4.8 °C/km
+   CRITERIO (coef negativo, IC excluye 0): SÍ → entra al escenario de arborización
+   en la práctica: +10 puntos de copa en 50 m → -0.06 °C de aire
+[sensibilidad] copa en ~30 m: -0.56 °C por 100% de copa  [IC 95%: -0.81, -0.31]  | altitud dentro de celda -4.8 °C/km
+[sensibilidad] copa en ~100 m: -0.43 °C por 100% de copa  [IC 95%: -0.92, +0.06]  | altitud dentro de celda -4.7 °C/km
+[exploratorio, sin efectos fijos] copa 50 m -0.70 °C por 100%
+### P3 y P4
+ERA5 20-ene-2024 (hora local): T [19.3, 19.3, 18.8, 19.0, 21.6, 23.6, 25.9, 28.1, 29.5, 30.1, 30.6, 30.9, 30.8, 30.0, 28.5, 26.2]
+
+===== P3: nivel de temperatura en el día real =====
+-- am 6.5 h: Heat Watch media de celdas 18.56 °C (n=812)
+   (a) ERA5 crudo           sesgo +0.49  RMSE 1.25  r -0.00
+   (b) + sesgo SINCA        sesgo -0.93  RMSE 1.48  r +0.00
+   (c) + sesgo + altitud    sesgo -0.93  RMSE 1.48  r +0.00
+-- af 15.5 h: Heat Watch media de celdas 31.65 °C (n=861)
+   (a) ERA5 crudo           sesgo -0.90  RMSE 1.28  r +nan
+   (b) + sesgo SINCA        sesgo -0.25  RMSE 0.94  r +0.00
+   (c) + sesgo + altitud    sesgo -0.32  RMSE 0.80  r +0.63
+   CRITERIO |sesgo b| < |sesgo a| en la tarde: SÍ (0.25 vs 0.90)
+-- pm 19.5 h: Heat Watch media de celdas 29.19 °C (n=847)
+   (a) ERA5 crudo           sesgo -1.84  RMSE 2.07  r -0.00
+   (b) + sesgo SINCA        sesgo -1.82  RMSE 2.05  r +nan
+   (c) + sesgo + altitud    sesgo -1.87  RMSE 2.09  r +0.42
+
+===== P4: variación espacial de la humedad (tarde) =====
+punto de rocío por celda: media 8.3 °C, DE entre celdas 0.75 °C, p5–p95 6.9–9.4
+corr(rocío, altitud) +0.45 | corr(rocío, T) -0.42
+WBGT a las 15:30 (T 30.8, HR 26%): rocío −1DE 25.05 | medio 25.26 | +1DE 25.47  → ±0.21 °C
+CRITERIO variación < 0,2 °C: NO: evaluar incorporarlo
+(referencia) WBGT por ±1 DE de temperatura del aire entre celdas (0.91 °C): ±0.45 °C
+### P4b rocío vs altitud
+Pendiente del punto de rocío con la altitud (°C/km), días calurosos, SINCA 2003–2025:
+    9 h: -4.6 °C/km  (r -0.68, n=9)
+   12 h: -2.8 °C/km  (r -0.46, n=9)
+   15 h: -2.2 °C/km  (r -0.31, n=9)
+   16 h: -2.3 °C/km  (r -0.32, n=9)
+   18 h: -1.9 °C/km  (r -0.25, n=9)

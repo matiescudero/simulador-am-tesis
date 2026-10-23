@@ -1,0 +1,28 @@
+<ArrowStringArray>
+[        'aleatorio_1',         'aleatorio_2',         'aleatorio_3',
+            'estatico',      'vulnerabilidad',         'sin_arboles',
+          'SR_pop_100',         'SR_vuln_100',         'SR_heat_100',
+          'SR_pop_250',         'SR_vuln_250',         'SR_heat_250',
+               'flujo',              'hyb_l1',              'hyb_l3',
+             'hyb_l10', 'simulador_principal']
+Length: 17, dtype: str [100 200 400]
+km seleccionados (aprox, tramos dirigidos/2): 400
+                % de lo seleccionado  % de la red
+highway                                          
+tertiary                        29.4         10.1
+secondary                       22.9          6.5
+residential                     17.7         26.6
+primary                         16.9          4.6
+footway                          7.6         21.5
+living_street                    2.8         19.5
+service                          1.5          6.1
+unclassified                     0.5          1.4
+primary_link                     0.2          0.2
+busway                           0.2          1.0
+pedestrian                       0.1          0.3
+track                            0.1          0.7
+secondary_link                   0.1          0.1
+tertiary_link                    0.0          0.0
+steps                            0.0          0.0
+en puentes %: 2.8 | túneles %: 0.1
+con ancho OSM informado % de la red: 0.9

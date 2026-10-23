@@ -13,6 +13,29 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 
+# Corrección de la temperatura de la ciudad: diferencia media (°C) estaciones SINCA − ERA5-Seamless
+# (Open-Meteo 'era5_seamless': T/HR de ERA5-Land 0,1°, celda −33,40/−70,60) por hora local oficial
+# (America/Santiago) y tipo de día según la T_max diaria de ERA5-Seamless (filas: <24, 24–26, 26–28,
+# 28–30, 30–32, ≥32 °C). Veranos nov–mar 2003–2025, 9 estaciones, descontando el desfase propio de cada
+# estación por hora (la tabla corresponde al promedio de las 9, cuya altitud media es UHI_Z_REF_M).
+# Scripts: bias_table.py / bias_compare.py / bias_balanced.py en banco_v7/benchmark_unified.
+TEMP_BIAS_BINS = (24.0, 26.0, 28.0, 30.0, 32.0)
+TEMP_BIAS_ERA5S = (
+    (-0.38, -0.64, -0.88, -1.08, -1.15, -1.19, -1.19, -0.64, 0.15, 0.19, 0.06, 0.24, 0.52, 0.82, 1.19, 1.63, 1.99, 2.16, 2.03, 1.52, 0.81, 0.51, 0.29, 0.08),
+    (-0.64, -0.96, -1.29, -1.64, -1.81, -1.91, -1.96, -1.25, -0.03, 0.27, 0.22, 0.46, 0.74, 1.06, 1.35, 1.70, 1.95, 2.00, 1.75, 1.19, 0.46, 0.14, -0.06, -0.25),
+    (-0.60, -1.01, -1.46, -1.86, -2.07, -2.21, -2.30, -1.54, 0.25, 0.70, 0.64, 0.96, 1.22, 1.39, 1.60, 1.82, 2.04, 2.09, 1.83, 1.28, 0.51, 0.18, -0.03, -0.23),
+    (-0.47, -0.92, -1.43, -1.86, -2.12, -2.25, -2.33, -1.51, 0.77, 1.26, 1.10, 1.37, 1.60, 1.73, 1.84, 1.98, 2.13, 2.11, 1.85, 1.37, 0.58, 0.23, 0.04, -0.17),
+    (-0.43, -0.94, -1.47, -1.96, -2.26, -2.34, -2.39, -1.59, 1.19, 1.64, 1.32, 1.56, 1.75, 1.81, 1.90, 2.03, 2.11, 2.03, 1.73, 1.29, 0.49, 0.13, -0.04, -0.28),
+    (-0.55, -0.97, -1.52, -1.96, -2.30, -2.33, -2.35, -1.29, 1.54, 1.29, 0.60, 0.84, 1.12, 1.24, 1.38, 1.50, 1.64, 1.64, 1.45, 1.08, 0.32, -0.03, -0.19, -0.55))
+UHI_Z_REF_M = 583.0   # altitud media de las 9 estaciones (SRTM suavizado 150 m)
+
+# Velocidad normal de marcha por edad (m/min), promedio simple hombres/mujeres de Bohannon & Andrews
+# (2011) Physiotherapy 97:182–189 (meta-análisis, 41 estudios): 60–69 1,34/1,24; 70–79 1,26/1,13;
+# 80–99 0,97/0,94 m/s. Son velocidades medidas en pruebas cortas; en la calle pueden ser menores
+# (sensibilidad con las velocidades anteriores 68/60/52).
+WALK_SPEED_BOHANNON = {'60-69': 1.29 * 60, '70-79': 1.195 * 60, '80+': 0.955 * 60}
+
+
 @dataclass
 class SimConfig:
     """
@@ -37,6 +60,22 @@ class SimConfig:
     threshold_delta_by_age: dict = field(
         default_factory=lambda: {'60-69': 0.0, '70-79': 1.5, '80+': 3.0}
     )
+
+    # ── Umbral del agente: 'delta' (umbral_base − desfase por edad; versión temprana, sin
+    # respaldo verificado) o 'niosh' (límite de alerta NIOSH según el gasto metabólico de su
+    # caminata, menos una reducción por la menor tolerancia de los adultos mayores).
+    #   NIOSH (2016) Criteria for a Recommended Standard, cap. 8: RAL = 59,9 − 14,1·log10 M[W]
+    #   (no aclimatados). M = masa × (reposo + costo neto × velocidad):
+    #   reposo 2,6 mL O2/kg/min ≈ 0,871 W/kg en mayores (Hall et al. 2013, MSSE);
+    #   costo neto 2,64 J/kg/m, sin efecto de la edad (Das Gupta et al. 2021, EJAP);
+    #   masa 70 kg (trabajador estándar NIOSH).
+    #   Reducción: ~2,5–3,5 °C menos de límite crítico en mayores vs jóvenes (PSU HEAT: Wolf et al.
+    #   2023, Commun Earth Environ; Kenney et al. 2025, eBioMedicine). Principal 3,0; sensibilidad 0 y 1,5.
+    threshold_mode: str = 'delta'
+    niosh_body_mass_kg: float = 70.0
+    niosh_rest_w_per_kg: float = 2.6 * 20.1 / 60
+    niosh_walk_cost_j_kg_m: float = 2.64
+    older_adult_decrement: float = 3.0
 
     # ── Velocidad de caminata ──────────────────────────────────────────────
     walk_speed_m_min: float = 62.0     # fallback si el grupo no está en el dict
@@ -135,6 +174,31 @@ class SimConfig:
         1.21, 0.93, 0.76, 0.77, 0.80, 0.83, 0.86, 0.91, 0.75, 0.89, 1.16, 1.55,
         2.28, 3.00, 3.67, 4.13, 4.39, 4.55, 4.58, 4.28, 3.43, 2.58, 2.05, 1.55)
 
+    # ── Temperatura del aire por agente (variación intraurbana) ─────────────
+    # 'none':  todos los agentes usan la temperatura de la ciudad (ERA5).
+    # 'field': T_agente(h) = T_ciudad(h) + uhi_bias_by_hour[h] + uhi_beta_by_hour[h] × uhi_x,
+    #          con uhi_x (columna de walkers) la anomalía del predictor espacial a lo largo de la
+    #          ruta: altitud − altitud media de las estaciones SINCA (m) en la versión principal.
+    #          Se conserva el punto de rocío (la HR se recalcula) y se desactiva el enfriamiento
+    #          NDVI. Evidencia (9 estaciones SINCA 2003–2025 y Heat Watch 2024): el aire sigue la
+    #          altitud (≈ −6,5 °C/km en la tarde) y no la LST; ERA5 aplana el ciclo diario
+    #          (sesgo por hora = estaciones − ERA5 en días calurosos).
+    uhi_mode: str = 'none'
+    uhi_beta_by_hour: tuple = (0.0,) * 24
+    uhi_bias_by_hour: tuple = (0.0,) * 24
+    # Corrección de la temperatura de la ciudad antes de calcular el WBGT (se conserva el punto de
+    # rocío): T_h += temp_bias_table[fila según T_max del día][hora]. Vacío = sin corrección.
+    temp_bias_table: tuple = ()
+    temp_bias_bins: tuple = ()
+    uhi_offset_step: float = 0.25       # °C, grilla de desfases precalculados de WBGT
+    uhi_offset_max: float = 6.0         # °C, desfases en [−max, +max]
+
+    # ── Métricas de exposición adicionales (por día, sin arrastre) ──────────
+    # Si no está vacío, cada agente registra grados-minuto sobre cada umbral absoluto de WBGT
+    # (columnas dm_<umbral>), minutos caminando (walk_min) y WBGT medio al caminar
+    # (wbgt_walk_mean). Permite recalcular cualquier umbral o desfase por edad sin re-simular.
+    exposure_thresholds: tuple = ()
+
     # ── Umbrales de clasificación de riesgo (°C·min sobre umbral del agente) ─
     # Solo para risk_level en snapshots/visualización. Los resultados del banco se
     # reportan en continuo (heat_load): estos umbrales no están calibrados contra
@@ -149,6 +213,22 @@ class SimConfig:
     @property
     def n_steps(self) -> int:
         return (self.day_end_min - self.day_start_min) // self.step_min
+
+    @classmethod
+    def principal(cls, **kw):
+        """Configuración principal del paper 1: temperatura de la ciudad ERA5-Seamless corregida con la
+        tabla estaciones SINCA por hora × tipo de día, + altitud −6,5 °C/km entre 12 y 20 h, sin
+        enfriamiento NDVI (walkers con uhi_x = altitud de ruta − UHI_Z_REF_M)."""
+        kw.setdefault('walk_speed_by_age', dict(WALK_SPEED_BOHANNON))
+        kw.setdefault('threshold_mode', 'niosh')
+        return cls(uhi_mode='field', temp_bias_table=TEMP_BIAS_ERA5S, temp_bias_bins=TEMP_BIAS_BINS,
+                   uhi_beta_by_hour=tuple(-0.0065 if 12 <= h <= 20 else 0.0 for h in range(24)), **kw)
+
+    @property
+    def uhi_offsets(self):
+        import numpy as np
+        n = int(round(2 * self.uhi_offset_max / self.uhi_offset_step)) + 1
+        return np.linspace(-self.uhi_offset_max, self.uhi_offset_max, n)
 
 
 DEFAULT_CFG = SimConfig()

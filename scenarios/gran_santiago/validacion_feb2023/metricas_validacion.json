@@ -1,0 +1,9 @@
+{
+  "n_comunas": 34,
+  "spearman_rho": -0.08588019660173457,
+  "spearman_p": 0.629147941352121,
+  "pearson_r": -0.1306808210063028,
+  "pearson_p": 0.46132932422309103,
+  "spearman_pctriesgo_rho": -0.1208740845408755,
+  "spearman_pctriesgo_p": 0.49590225947505817
+}

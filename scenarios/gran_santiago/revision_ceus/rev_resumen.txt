@@ -1,0 +1,30 @@
+[M0 | niosh0 | none] 400 km: flujo 22.64 | simulador 22.68 | mejor SR 5.66 (SR_pop_250) | mejor estático 4.12 (sin_arboles) | flujo / mejor rival = 4.00 → criterio (≥ 2): SÍ
+[M0 | niosh15 | none] 400 km: flujo 14.05 | simulador 13.98 | mejor SR 3.54 (SR_pop_250) | mejor estático 2.56 (estatico) | flujo / mejor rival = 3.96 → criterio (≥ 2): SÍ
+[M0 | principal | B1] 400 km: flujo 9.33 | simulador 9.29 | mejor SR 2.36 (SR_pop_250) | mejor estático 1.71 (estatico) | flujo / mejor rival = 3.96 → criterio (≥ 2): SÍ
+[M0 | principal | B2] 400 km: flujo 9.36 | simulador 9.32 | mejor SR 2.36 (SR_pop_250) | mejor estático 1.72 (estatico) | flujo / mejor rival = 3.96 → criterio (≥ 2): SÍ
+[M0 | principal | none] 400 km: flujo 9.29 | simulador 9.26 | mejor SR 2.35 (SR_pop_250) | mejor estático 1.71 (estatico) | flujo / mejor rival = 3.95 → criterio (≥ 2): SÍ
+[M0 | u24 | none] 400 km: flujo 14.89 | simulador 14.82 | mejor SR 3.75 (SR_pop_250) | mejor estático 2.70 (estatico) | flujo / mejor rival = 3.97 → criterio (≥ 2): SÍ
+[M0 | u26 | none] 400 km: flujo 30.50 | simulador 31.04 | mejor SR 7.86 (SR_heat_250) | mejor estático 6.02 (sin_arboles) | flujo / mejor rival = 3.88 → criterio (≥ 2): SÍ
+[Mdest | principal | none] 400 km: flujo 9.41 | simulador 9.37 | mejor SR 2.34 (SR_pop_250) | mejor estático 1.70 (estatico) | flujoM0 9.08 | flujo / mejor rival = 4.02 → criterio (≥ 2): SÍ
+[Mroute | principal | none] 400 km: flujo 9.55 | simulador 9.51 | mejor SR 2.37 (SR_pop_250) | mejor estático 1.75 (estatico) | flujoM0 6.98 | flujo / mejor rival = 4.03 → criterio (≥ 2): SÍ
+
+P1 híbrido (M0, principal):
+          rule  km  burden_averted_pct   gap  highvuln_benefiting_pct  walkers_benefiting_pct  jaccard_vs_flow
+         flujo 100               3.325 1.391                   31.403                  30.297            1.000
+        hyb_l1 100               3.196 1.348                   37.687                  28.159            0.560
+        hyb_l3 100               2.956 1.326                   39.856                  24.946            0.380
+       hyb_l10 100               2.826 1.319                   39.068                  22.545            0.320
+      estatico 100               0.434 1.393                    4.761                   2.453            0.010
+vulnerabilidad 100               0.321 1.401                    4.018                   1.893            0.005
+         flujo 200               5.615 1.365                   46.181                  44.524            1.000
+        hyb_l1 200               5.427 1.310                   52.792                  41.936            0.616
+        hyb_l3 200               5.028 1.274                   54.641                  36.765            0.426
+       hyb_l10 200               4.674 1.258                   53.963                  32.458            0.336
+      estatico 200               0.884 1.342                    8.434                   4.176            0.022
+vulnerabilidad 200               0.676 1.369                    8.340                   3.796            0.008
+         flujo 400               9.293 1.327                   62.393                  60.572            1.000
+        hyb_l1 400               9.009 1.253                   68.292                  57.420            0.662
+        hyb_l3 400               8.347 1.199                   69.845                  50.959            0.465
+       hyb_l10 400               7.778 1.178                   69.010                  44.723            0.374
+      estatico 400               1.707 1.305                   14.175                   7.780            0.029
+vulnerabilidad 400               1.463 1.340                   15.617                   7.798            0.016

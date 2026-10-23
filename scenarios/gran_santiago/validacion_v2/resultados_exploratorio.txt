@@ -1,0 +1,50 @@
+días 1881 | días calurosos (P90) 189 | muertes por desenlace en el período: {'O1_otro_lugar': 6623, 'O2_circulatorio': 37900, 'O3_respiratorio': 15178, 'O4_deshidrat_renal': 691, 'O5_circ_otro_lugar': 3398}
+{'prueba': 'T1', 'desenlace': 'O1_otro_lugar', 'indice': 'principal', 'estad': 'RR_IQR 1.113 [1.055, 1.174]; mejora CV vs T_max: 41.3 vs 50.3', 'p': np.float64(0.658990346961797)}
+{'prueba': 'T1', 'desenlace': 'O2_circulatorio', 'indice': 'principal', 'estad': 'RR_IQR 1.043 [1.022, 1.064]; mejora CV vs T_max: 30.7 vs 33.8', 'p': np.float64(0.22963324449542352)}
+{'prueba': 'T1', 'desenlace': 'O3_respiratorio', 'indice': 'principal', 'estad': 'RR_IQR 1.091 [1.057, 1.126]; mejora CV vs T_max: 28.5 vs 36.8', 'p': np.float64(0.361268165958861)}
+{'prueba': 'T1', 'desenlace': 'O4_deshidrat_renal', 'indice': 'principal', 'estad': 'RR_IQR 1.114 [0.962, 1.291]; mejora CV vs T_max: 1.0 vs 3.2', 'p': np.float64(0.5991128800234049)}
+{'prueba': 'T1', 'desenlace': 'O5_circ_otro_lugar', 'indice': 'principal', 'estad': 'RR_IQR 1.040 [0.973, 1.111]; mejora CV vs T_max: 3.5 vs 2.0', 'p': np.float64(0.5007013945808653)}
+{'prueba': 'T2', 'desenlace': 'O1_otro_lugar', 'indice': 'u25', 'estad': 'RR_IQR 1.052 [1.022, 1.083]; mejora CV vs T_max: 39.3 vs 50.3', 'p': np.float64(0.9373181599260985)}
+{'prueba': 'T2', 'desenlace': 'O2_circulatorio', 'indice': 'u25', 'estad': 'RR_IQR 1.029 [1.017, 1.041]; mejora CV vs T_max: 32.1 vs 33.8', 'p': np.float64(0.05200567226221409)}
+{'prueba': 'T2', 'desenlace': 'O3_respiratorio', 'indice': 'u25', 'estad': 'RR_IQR 1.044 [1.026, 1.063]; mejora CV vs T_max: 30.0 vs 36.8', 'p': np.float64(0.21835945369065118)}
+{'prueba': 'T2', 'desenlace': 'O4_deshidrat_renal', 'indice': 'u25', 'estad': 'RR_IQR 1.038 [0.957, 1.125]; mejora CV vs T_max: 2.9 vs 3.2', 'p': np.float64(0.3789261849504736)}
+{'prueba': 'T2', 'desenlace': 'O5_circ_otro_lugar', 'indice': 'u25', 'estad': 'RR_IQR 1.027 [0.990, 1.065]; mejora CV vs T_max: 2.4 vs 2.0', 'p': np.float64(0.8521973284596296)}
+{'prueba': 'S1', 'desenlace': 'O1_otro_lugar', 'indice': 'principal', 'estad': 'cambio del log RR por tercio -0.0273 (se 0.0149); RR por DE en tercio medio ≈ 1.070', 'p': np.float64(0.06651307600730896)}
+{'prueba': 'S1', 'desenlace': 'O2_circulatorio', 'indice': 'principal', 'estad': 'cambio del log RR por tercio -0.0076 (se 0.0063); RR por DE en tercio medio ≈ 1.026', 'p': np.float64(0.22840922865266378)}
+{'prueba': 'S1', 'desenlace': 'O3_respiratorio', 'indice': 'principal', 'estad': 'cambio del log RR por tercio +0.0154 (se 0.0099); RR por DE en tercio medio ≈ 1.061', 'p': np.float64(0.11807785089672845)}
+{'prueba': 'S1', 'desenlace': 'O4_deshidrat_renal', 'indice': 'principal', 'estad': 'cambio del log RR por tercio -0.0351 (se 0.0465); RR por DE en tercio medio ≈ 1.064', 'p': np.float64(0.45078220241250877)}
+{'prueba': 'S1', 'desenlace': 'O5_circ_otro_lugar', 'indice': 'principal', 'estad': 'cambio del log RR por tercio -0.0031 (se 0.0205); RR por DE en tercio medio ≈ 1.021', 'p': np.float64(0.8781737563862995)}
+{'prueba': 'S2', 'desenlace': 'O1_otro_lugar', 'indice': 'principal', 'estad': 'cambio del log RR por tercio -0.0124 (se 0.0156); RR por DE en tercio medio ≈ 1.072', 'p': np.float64(0.42819987977240315)}
+{'prueba': 'S2', 'desenlace': 'O2_circulatorio', 'indice': 'principal', 'estad': 'cambio del log RR por tercio -0.0010 (se 0.0064); RR por DE en tercio medio ≈ 1.027', 'p': np.float64(0.8772556962906498)}
+{'prueba': 'S2', 'desenlace': 'O3_respiratorio', 'indice': 'principal', 'estad': 'cambio del log RR por tercio +0.0050 (se 0.0098); RR por DE en tercio medio ≈ 1.060', 'p': np.float64(0.6130739089621509)}
+{'prueba': 'S2', 'desenlace': 'O4_deshidrat_renal', 'indice': 'principal', 'estad': 'cambio del log RR por tercio +0.0105 (se 0.0465); RR por DE en tercio medio ≈ 1.073', 'p': np.float64(0.8221004734505812)}
+{'prueba': 'S2', 'desenlace': 'O5_circ_otro_lugar', 'indice': 'principal', 'estad': 'cambio del log RR por tercio +0.0018 (se 0.0214); RR por DE en tercio medio ≈ 1.022', 'p': np.float64(0.9334832436350368)}
+{'prueba': 'E1', 'desenlace': 'total_natural', 'indice': 'modificador k', 'estad': 'r ponderada -0.07 (n=34); O/E global 1.056', 'p': np.float64(0.675001035405986)}
+{'prueba': 'E2', 'desenlace': 'O1_otro_lugar', 'indice': 'modificador k', 'estad': 'r ponderada +0.01 (n=34); O/E global 1.114', 'p': np.float64(0.9679605686953832)}
+{'prueba': 'E3', 'desenlace': 'total_natural', 'indice': 'modificador vuln', 'estad': 'r ponderada -0.01 (n=34); O/E global 1.056', 'p': np.float64(0.9601002062013283)}
+{'prueba': 'E4', 'desenlace': 'O1_otro_lugar', 'indice': 'modificador vuln', 'estad': 'r ponderada +0.02 (n=34); O/E global 1.114', 'p': np.float64(0.9090583543407511)}
+prueba          desenlace           indice                                                                               estad        p     p_BH  p_Holm  señal_exploratoria_BH10
+    T1      O1_otro_lugar        principal                       RR_IQR 1.113 [1.055, 1.174]; mejora CV vs T_max: 41.3 vs 50.3 0.658990 0.967961     1.0                    False
+    T1    O2_circulatorio        principal                       RR_IQR 1.043 [1.022, 1.064]; mejora CV vs T_max: 30.7 vs 33.8 0.229633 0.918533     1.0                    False
+    T1    O3_respiratorio        principal                       RR_IQR 1.091 [1.057, 1.126]; mejora CV vs T_max: 28.5 vs 36.8 0.361268 0.967961     1.0                    False
+    T1 O4_deshidrat_renal        principal                         RR_IQR 1.114 [0.962, 1.291]; mejora CV vs T_max: 1.0 vs 3.2 0.599113 0.967961     1.0                    False
+    T1 O5_circ_otro_lugar        principal                         RR_IQR 1.040 [0.973, 1.111]; mejora CV vs T_max: 3.5 vs 2.0 0.500701 0.967961     1.0                    False
+    T2      O1_otro_lugar              u25                       RR_IQR 1.052 [1.022, 1.083]; mejora CV vs T_max: 39.3 vs 50.3 0.937318 0.967961     1.0                    False
+    T2    O2_circulatorio              u25                       RR_IQR 1.029 [1.017, 1.041]; mejora CV vs T_max: 32.1 vs 33.8 0.052006 0.798157     1.0                    False
+    T2    O3_respiratorio              u25                       RR_IQR 1.044 [1.026, 1.063]; mejora CV vs T_max: 30.0 vs 36.8 0.218359 0.918533     1.0                    False
+    T2 O4_deshidrat_renal              u25                         RR_IQR 1.038 [0.957, 1.125]; mejora CV vs T_max: 2.9 vs 3.2 0.378926 0.967961     1.0                    False
+    T2 O5_circ_otro_lugar              u25                         RR_IQR 1.027 [0.990, 1.065]; mejora CV vs T_max: 2.4 vs 2.0 0.852197 0.967961     1.0                    False
+    S1      O1_otro_lugar        principal cambio del log RR por tercio -0.0273 (se 0.0149); RR por DE en tercio medio ≈ 1.070 0.066513 0.798157     1.0                    False
+    S1    O2_circulatorio        principal cambio del log RR por tercio -0.0076 (se 0.0063); RR por DE en tercio medio ≈ 1.026 0.228409 0.918533     1.0                    False
+    S1    O3_respiratorio        principal cambio del log RR por tercio +0.0154 (se 0.0099); RR por DE en tercio medio ≈ 1.061 0.118078 0.918533     1.0                    False
+    S1 O4_deshidrat_renal        principal cambio del log RR por tercio -0.0351 (se 0.0465); RR por DE en tercio medio ≈ 1.064 0.450782 0.967961     1.0                    False
+    S1 O5_circ_otro_lugar        principal cambio del log RR por tercio -0.0031 (se 0.0205); RR por DE en tercio medio ≈ 1.021 0.878174 0.967961     1.0                    False
+    S2      O1_otro_lugar        principal cambio del log RR por tercio -0.0124 (se 0.0156); RR por DE en tercio medio ≈ 1.072 0.428200 0.967961     1.0                    False
+    S2    O2_circulatorio        principal cambio del log RR por tercio -0.0010 (se 0.0064); RR por DE en tercio medio ≈ 1.027 0.877256 0.967961     1.0                    False
+    S2    O3_respiratorio        principal cambio del log RR por tercio +0.0050 (se 0.0098); RR por DE en tercio medio ≈ 1.060 0.613074 0.967961     1.0                    False
+    S2 O4_deshidrat_renal        principal cambio del log RR por tercio +0.0105 (se 0.0465); RR por DE en tercio medio ≈ 1.073 0.822100 0.967961     1.0                    False
+    S2 O5_circ_otro_lugar        principal cambio del log RR por tercio +0.0018 (se 0.0214); RR por DE en tercio medio ≈ 1.022 0.933483 0.967961     1.0                    False
+    E1      total_natural    modificador k                                          r ponderada -0.07 (n=34); O/E global 1.056 0.675001 0.967961     1.0                    False
+    E2      O1_otro_lugar    modificador k                                          r ponderada +0.01 (n=34); O/E global 1.114 0.967961 0.967961     1.0                    False
+    E3      total_natural modificador vuln                                          r ponderada -0.01 (n=34); O/E global 1.056 0.960100 0.967961     1.0                    False
+    E4      O1_otro_lugar modificador vuln                                          r ponderada +0.02 (n=34); O/E global 1.114 0.909058 0.967961     1.0                    False

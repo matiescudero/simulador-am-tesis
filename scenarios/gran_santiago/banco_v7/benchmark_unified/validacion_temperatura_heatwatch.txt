@@ -1,0 +1,22 @@
+
+===== af (PRINCIPAL) | 861 celdas de 500 m | rango de T entre celdas: 28.9–34.2 °C (DE 0.90) =====
+  pendiente con la altitud: -5.0 °C/km  [IC 95% bootstrap por bloques de 3 km: -5.8, -4.0]
+  R² altitud 0.39 | R² LST Landsat 0.01 | R² MODIS tarde 0.34 | R² altitud+LST 0.40 (ΔR² +0.008, IC +0.000 a +0.066)
+  RMSE tasa fija −6,5 °C/km: 0.73 vs sin nada 0.90
+  --- predicciones fijadas ---
+  1) pendiente en [−9, −4] con IC excluyendo 0: SÍ
+  2) R² LST < R² altitud y ΔR² < 0,05: SÍ
+  3) tasa fija mejor que sin nada: SÍ
+  [exploratorio] corr(residuo tras altitud, lst) = -0.11
+  [exploratorio] corr(residuo tras altitud, modis) = +0.16
+  [exploratorio] corr(residuo tras altitud, canopy) = +0.00
+
+===== am (descriptivo) | 812 celdas de 500 m | rango de T entre celdas: 14.6–21.7 °C (DE 1.15) =====
+  pendiente con la altitud: -4.6 °C/km  [IC 95% bootstrap por bloques de 3 km: -6.0, -3.1]
+  R² altitud 0.21 | R² LST Landsat 0.01 | R² MODIS tarde 0.15 | R² altitud+LST 0.21 (ΔR² +0.007, IC +0.000 a +0.039)
+  RMSE tasa fija −6,5 °C/km: 1.04 vs sin nada 1.15
+
+===== pm (descriptivo) | 847 celdas de 500 m | rango de T entre celdas: 26.7–31.6 °C (DE 0.96) =====
+  pendiente con la altitud: -3.5 °C/km  [IC 95% bootstrap por bloques de 3 km: -4.8, -2.2]
+  R² altitud 0.17 | R² LST Landsat 0.01 | R² MODIS tarde 0.20 | R² altitud+LST 0.18 (ΔR² +0.006, IC +0.000 a +0.085)
+  RMSE tasa fija −6,5 °C/km: 0.93 vs sin nada 0.96

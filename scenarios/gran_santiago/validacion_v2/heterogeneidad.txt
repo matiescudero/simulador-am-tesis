@@ -1,0 +1,3 @@
+Mortalidad 60+ (comuna × edad, 102 estratos): pendiente media +0.0363 | Q=92.3 (gl 99), p=0.671 | I²=0% | τ=0.0000 [IC95 0.0000–0.0194] | τ si el simulador tuviera razón: 0.0049 | poder para detectarlo: 6%
+Urgencias 65+ total (por comuna), 34 comunas: pendiente media +0.0067 | Q=45.9 (gl 33), p=0.067 | I²=28% | τ=0.0045 [IC95 0.0000–0.0089] | τ si el simulador tuviera razón: 0.0008 | poder para detectarlo: 5%
+Urgencias 65+ traumatismos (por comuna), 29 comunas: pendiente media +0.0383 | Q=37.7 (gl 28), p=0.105 | I²=26% | τ=0.0151 [IC95 0.0000–0.0360] | τ si el simulador tuviera razón: 0.0046 | poder para detectarlo: 7%

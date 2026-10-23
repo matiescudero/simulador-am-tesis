@@ -1,0 +1,80 @@
+base: municipal disparity 1.426 | D_HL 1.230
+
+== street_length 400 ==
+               rule  street_km_treated  canopy_deficit_km_added  burden_averted_pct  walkers_benefiting_pct  high_vulnerability_walkers_benefiting_pct  municipal_disparity_ratio  D_HL  averted_pct_baja  averted_pct_media  averted_pct_alta
+              flujo            399.997                  194.403               9.293                  60.572                                     62.393                      1.327 1.196             7.237             10.631             9.728
+simulador_principal            399.970                  194.920               9.260                  58.937                                     62.708                      1.306 1.188             6.753             10.771             9.918
+             hyb_l1            399.983                  194.493               9.009                  57.420                                     68.292                      1.253 1.142             5.011              9.832            11.767
+             hyb_l3            399.994                  194.177               8.347                  50.959                                     69.845                      1.199 1.103             2.947              8.669            12.919
+            hyb_l10            399.968                  193.653               7.778                  44.723                                     69.010                      1.178 1.088             1.982              7.594            13.257
+         SR_pop_250            399.965                  195.932               2.355                  19.955                                     15.762                      1.418 1.230             2.010              2.985             1.991
+        SR_heat_250            399.961                  194.721               2.180                  15.006                                     26.116                      1.300 1.182             0.296              1.981             4.110
+         SR_pop_100            399.959                  191.274               2.007                  29.908                                     24.334                      1.424 1.232             1.934              2.351             1.702
+           estatico            399.932                  186.529               1.707                   7.780                                     14.175                      1.305 1.192             0.302              1.402             3.317
+        sin_arboles            399.951                  199.976               1.499                  44.017                                     42.092                      1.412 1.228             1.376              1.590             1.512
+     vulnerabilidad            399.907                  182.333               1.463                   7.798                                     15.617                      1.340 1.196             0.238              1.074             2.995
+        aleatorio_1            399.854                  174.568               1.280                  37.287                                     36.098                      1.422 1.228             1.241              1.270             1.325
+
+== equal_canopy_deficit 3.0 ==
+               rule  street_km_treated  canopy_deficit_km_added  burden_averted_pct  walkers_benefiting_pct  high_vulnerability_walkers_benefiting_pct  municipal_disparity_ratio  D_HL  averted_pct_baja  averted_pct_media  averted_pct_alta
+              flujo            411.583                  199.998               9.483                  61.179                                     62.902                      1.327 1.196             7.405             10.839             9.916
+simulador_principal            410.548                  200.033               9.433                  59.405                                     63.200                      1.304 1.187             6.893             10.961            10.102
+             hyb_l1            411.357                  200.015               9.191                  58.091                                     68.974                      1.250 1.141             5.129             10.034            11.986
+             hyb_l3            412.144                  200.000               8.533                  51.572                                     70.443                      1.196 1.101             3.053              8.873            13.160
+            hyb_l10            413.348                  200.016               7.954                  45.382                                     69.666                      1.173 1.085             2.046              7.764            13.539
+         SR_pop_250            408.230                  199.999               2.399                  20.254                                     16.119                      1.417 1.230             2.036              3.044             2.034
+        SR_heat_250            410.841                  199.983               2.222                  15.285                                     26.620                      1.298 1.182             0.303              2.023             4.186
+         SR_pop_100            418.063                  199.987               2.093                  30.724                                     25.276                      1.424 1.232             1.993              2.461             1.787
+           estatico            430.924                  199.985               1.764                   8.153                                     14.906                      1.305 1.191             0.308              1.452             3.426
+     vulnerabilidad            439.146                  200.027               1.633                   8.735                                     17.372                      1.334 1.192             0.272              1.215             3.324
+        sin_arboles            400.067                  200.034               1.500                  44.043                                     42.112                      1.412 1.228             1.377              1.591             1.513
+        aleatorio_1            458.446                  199.977               1.454                  40.810                                     39.536                      1.420 1.228             1.394              1.441             1.522
+
+== street_length 100 ==
+               rule  street_km_treated  canopy_deficit_km_added  burden_averted_pct  walkers_benefiting_pct  high_vulnerability_walkers_benefiting_pct  municipal_disparity_ratio  D_HL  averted_pct_baja  averted_pct_media  averted_pct_alta
+              flujo             99.966                   49.140               3.325                  30.297                                     31.403                      1.391 1.213             2.326              3.843             3.677
+simulador_principal             99.942                   49.232               3.311                  29.631                                     31.716                      1.381 1.209             2.163              3.863             3.762
+             hyb_l1             99.998                   49.091               3.196                  28.159                                     37.687                      1.348 1.187             1.269              3.436             4.693
+             hyb_l3             99.920                   48.945               2.956                  24.946                                     39.856                      1.326 1.175             0.708              2.868             5.099
+            hyb_l10             99.983                   48.925               2.826                  22.545                                     39.068                      1.319 1.172             0.533              2.569             5.191
+         SR_pop_250             99.995                   48.947               0.693                   8.255                                      5.214                      1.432 1.233             0.747              0.839             0.489
+        SR_heat_250             99.990                   49.227               0.657                   6.115                                     11.394                      1.376 1.214             0.080              0.520             1.329
+         SR_pop_100             99.991                   47.126               0.562                  10.579                                      6.206                      1.435 1.235             0.764              0.598             0.339
+           estatico             99.867                   46.417               0.434                   2.453                                      4.761                      1.393 1.220             0.079              0.325             0.876
+        sin_arboles             99.934                   49.967               0.389                  15.855                                     14.939                      1.423 1.229             0.367              0.419             0.377
+        aleatorio_1             99.939                   43.963               0.332                  11.907                                     11.436                      1.425 1.230             0.352              0.315             0.331
+     vulnerabilidad             99.924                   46.943               0.321                   1.893                                      4.018                      1.401 1.221             0.039              0.201             0.706
+
+== equal_canopy_deficit 0.75 ==
+               rule  street_km_treated  canopy_deficit_km_added  burden_averted_pct  walkers_benefiting_pct  high_vulnerability_walkers_benefiting_pct  municipal_disparity_ratio  D_HL  averted_pct_baja  averted_pct_media  averted_pct_alta
+              flujo            101.683                   49.986               3.369                  30.632                                     31.807                      1.390 1.212             2.356              3.892             3.728
+simulador_principal            101.379                   49.941               3.347                  29.789                                     31.860                      1.381 1.210             2.206              3.902             3.789
+             hyb_l1            101.834                   49.996               3.241                  28.402                                     38.001                      1.347 1.186             1.289              3.490             4.751
+             hyb_l3            102.077                   50.008               3.006                  25.241                                     40.228                      1.325 1.174             0.721              2.925             5.174
+            hyb_l10            102.040                   49.936               2.868                  22.791                                     39.474                      1.318 1.171             0.543              2.609             5.265
+         SR_pop_250            102.136                   50.002               0.707                   8.348                                      5.288                      1.432 1.233             0.754              0.858             0.502
+        SR_heat_250            101.493                   49.971               0.672                   6.196                                     11.508                      1.376 1.214             0.082              0.539             1.353
+         SR_pop_100            105.859                   49.996               0.593                  11.157                                      6.549                      1.435 1.235             0.794              0.638             0.362
+           estatico            107.218                   50.003               0.489                   2.597                                      5.094                      1.385 1.218             0.082              0.361             0.997
+        sin_arboles             99.934                   49.967               0.389                  15.855                                     14.939                      1.423 1.229             0.367              0.419             0.377
+        aleatorio_1            113.908                   49.999               0.373                  13.293                                     12.813                      1.424 1.230             0.390              0.355             0.378
+     vulnerabilidad            106.430                   49.984               0.355                   2.182                                      4.741                      1.401 1.220             0.039              0.216             0.793
+
+registry:
+ condition_id            family                   label principal_or_sensitivity   heat_field exposure_metric hot_day_behavior          mobility_model
+            1   Exposure metric                  niosh0              sensitivity    elevation          niosh0             none               principal
+            2   Exposure metric                 niosh15              sensitivity    elevation         niosh15             none               principal
+            3 Hot-day behaviour                      B1              sensitivity    elevation         NIOSH-3               B1               principal
+            4 Hot-day behaviour                      B2              sensitivity    elevation         NIOSH-3               B2               principal
+            5         Principal                    none                principal    elevation         NIOSH-3             none               principal
+            6   Exposure metric                     u24              sensitivity    elevation             u24             none               principal
+            7   Exposure metric                     u26              sensitivity    elevation             u26             none               principal
+            8    Mobility model stochastic destinations              sensitivity    elevation         NIOSH-3             none stochastic destinations
+            9    Mobility model     non-shortest routes              sensitivity    elevation         NIOSH-3             none     non-shortest routes
+           10        Heat field            F1_heatwatch              sensitivity F1_heatwatch         NIOSH-3             none               principal
+           11        Heat field                F2_altx3              sensitivity     F2_altx3         NIOSH-3             none               principal
+           12        Heat field                  F3_lst              sensitivity       F3_lst         NIOSH-3             none               principal
+
+detour:
+ sigma                                                  source  n_pairs  share_identical  mean  median   p90   p95   p99   max
+   0.3 heuristic (round 1); not calibrated or literature-based   273660            0.193 1.038   1.023 1.096 1.132 1.233 2.114

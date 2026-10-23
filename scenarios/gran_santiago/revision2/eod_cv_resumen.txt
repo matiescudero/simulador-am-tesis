@@ -1,0 +1,44 @@
+Geographic fields in EOD Viaje: ComunaOrigen/Destino, SectorOrigen/Destino, ZonaOrigen/Destino, OrigenCoordX/Y, DestinoCoordX/Y (geocoded, PSAD56)
+Highest common spatial resolution used: point coordinates, aggregated to municipality OD and 1-km destination cells
+
+A participation (held-out, 5,723 persons): Brier 0.2025 vs null 0.2046 | AUC 0.565 | walk share observed 0.287 predicted 0.287 | by comuna: r 0.43, weighted MAE 5.9 pp
+     group level      n  observed  predicted
+  age_band 60-69 2938.0     0.264      0.265
+  age_band 70-79 1869.0     0.313      0.314
+  age_band   80+  916.0     0.310      0.311
+vuln_group  alta 1730.0     0.318      0.318
+vuln_group  baja 2035.0     0.261      0.263
+vuln_group media 1958.0     0.286      0.286
+       car   0.0 3704.0     0.317      0.318
+       car   1.0 2019.0     0.235      0.235
+
+calibration deciles:
+             group level     n  observed  predicted
+calibration_decile     0 574.0     0.193      0.194
+calibration_decile     1 571.0     0.220      0.223
+calibration_decile     2 572.0     0.252      0.245
+calibration_decile     3 572.0     0.262      0.264
+calibration_decile     4 574.0     0.291      0.281
+calibration_decile     5 571.0     0.318      0.298
+calibration_decile     6 572.0     0.349      0.314
+calibration_decile     7 572.0     0.330      0.329
+calibration_decile     8 572.0     0.294      0.351
+calibration_decile     9 573.0     0.361      0.389
+
+B distributions (per fold):
+ fold  tvd_purpose  tvd_hour_mean  tvd_hour_noise_ref  w1_target_obs
+    0        0.050          0.262               0.271         39.458
+    1        0.057          0.301               0.315         53.024
+    2        0.005          0.348               0.301         70.193
+    3        0.036          0.387               0.321         59.491
+    4        0.050          0.244               0.292         50.591
+
+C destination geography (786 held-out walking trips):
+             destination_rule  n_trips  spearman_od_comuna  cpc_od_comuna  spearman_dest_1km  cpc_dest_1km  intra_comuna_obs  intra_comuna_sim  median_dist_obs  median_dist_sim  w1_distance  rep
+model_rule (mean of 20 draws)    786.0               0.534          0.877              0.326         0.611              0.89             0.838          558.712          573.215       30.032  NaN
+             model_rule (min)    786.0               0.467          0.866              0.266         0.586              0.89             0.820          558.712          542.378       19.807  NaN
+             model_rule (max)    786.0               0.639          0.899              0.373         0.632              0.89             0.861          558.712          604.070       48.108  NaN
+             nearest_facility    786.0               0.627          0.903              0.351         0.628              0.89             0.948          558.712          132.520      509.757  0.0
+ model_rule[compras_tramites]    609.0                 NaN            NaN              0.167         0.570               NaN               NaN          529.637          586.121          NaN  NaN
+            model_rule[salud]     53.0                 NaN            NaN             -0.591         0.262               NaN               NaN          689.285          788.688          NaN  NaN
+model_rule[social_recreacion]    124.0                 NaN            NaN             -0.311         0.368               NaN               NaN          665.603          611.977          NaN  NaN

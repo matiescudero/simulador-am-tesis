@@ -35,7 +35,8 @@ def make_wbgt_profile(T_max: float,
                       Rs_max: float,
                       config: SimConfig = DEFAULT_CFG) -> np.ndarray:
     """
-    Perfiles WBGT al sol y a la sombra, a resolución de 1 minuto.
+    Perfiles WBGT al sol y a la sombra, a resolución de 1 minuto, desde un día
+    sintético (T_max, HR_min, Rs_max).
 
     config.diurnal_mode:
       'era5'     forma horaria empírica de los días calurosos de Santiago
@@ -44,8 +45,15 @@ def make_wbgt_profile(T_max: float,
     config.wbgt_method: 'liljegren' (físico) | 'bom' (fórmula simplificada).
     La sombra usa la radiación × config.shade_transmittance.
 
-    Returns: np.ndarray de forma (2, config.n_steps): fila 0 sol, fila 1 sombra (°C).
+    Returns: (2, n_steps) sol/sombra (°C); con config.uhi_mode='field',
+    (n_desfases, 2, n_steps), un perfil por desfase de temperatura del aire.
     """
+    hours, T_h, HR_h, Rs_h = diurnal_hourly(T_max, HR_min, Rs_max, config)
+    return wbgt_profile_from_hourly(hours, T_h, HR_h, Rs_h, config)
+
+
+def diurnal_hourly(T_max: float, HR_min: float, Rs_max: float, config: SimConfig = DEFAULT_CFG):
+    """Ciclo horario sintético (horas locales, T, HR, Rs) del día simulado."""
     h_start = config.day_start_min // 60
     h_end   = config.day_end_min   // 60
     hours   = np.arange(h_start, h_end + 1, dtype=float)
@@ -75,25 +83,56 @@ def make_wbgt_profile(T_max: float,
         )
     else:
         raise ValueError(f'diurnal_mode desconocido: {config.diurnal_mode!r}')
-
-    Rs_shade = Rs_h * config.shade_transmittance
-    if config.wbgt_method == 'liljegren':
-        sun_h = wbgt_liljegren(T_h, HR_h, Rs_h, hours, config)
-        shade_h = wbgt_liljegren(T_h, HR_h, Rs_shade, hours, config)
-    elif config.wbgt_method == 'bom':
-        sun_h = wbgt_from_meteo(T_h, HR_h, Rs_h, config)
-        shade_h = wbgt_from_meteo(T_h, HR_h, Rs_shade, config)
-    else:
-        raise ValueError(f'wbgt_method desconocido: {config.wbgt_method!r}')
-
-    # Interpolar horario → minuto
-    hours_min = (hours - h_start) * 60
-    steps     = np.arange(config.n_steps)
-    return np.vstack([np.interp(steps, hours_min, sun_h), np.interp(steps, hours_min, shade_h)])
+    return hours, T_h, HR_h, Rs_h
 
 
-def wbgt_liljegren(T, HR, Rs, hours, config: SimConfig = DEFAULT_CFG) -> np.ndarray:
-    """WBGT exterior (°C) por el método de Liljegren et al. (2008), vía pywbgt."""
+def wbgt_profile_from_hourly(hours, T_h, HR_h, Rs_h, config: SimConfig = DEFAULT_CFG,
+                             wind_h=None, date: str | None = None) -> np.ndarray:
+    """
+    Perfil WBGT sol/sombra a 1 minuto desde series horarias (horas locales del día
+    simulado). Sirve tanto para días sintéticos como para días reales (ERA5 horario,
+    con su viento `wind_h` y su fecha `date` para la geometría solar).
+
+    Con config.uhi_mode='field' devuelve (n_desfases, 2, n_steps): el WBGT para cada
+    desfase δ de config.uhi_offsets, con T + δ y el mismo punto de rocío.
+    """
+    hours = np.asarray(hours, dtype=float)
+    T_h, HR_h, Rs_h = (np.asarray(v, dtype=float) for v in (T_h, HR_h, Rs_h))
+    hours_min = (hours - config.day_start_min // 60) * 60
+    steps = np.arange(config.n_steps)
+    es = lambda t: np.exp(17.27 * t / (237.7 + t))        # presión de saturación (Magnus, sin constante)
+
+    if config.temp_bias_table:
+        # Corrección de la temperatura de la ciudad (estaciones − reanálisis) según la hora y el tipo de
+        # día (T_max del día), conservando la presión de vapor.
+        row = np.asarray(config.temp_bias_table[int(np.searchsorted(config.temp_bias_bins, T_h.max(), side='right'))])
+        vap0 = np.clip(HR_h, 1.0, 100.0) / 100.0 * es(T_h)
+        T_h = T_h + row[hours.astype(int) % 24]
+        HR_h = np.clip(100.0 * vap0 / es(T_h), 1.0, 100.0)
+
+    def one(T, HR):
+        Rs_shade = Rs_h * config.shade_transmittance
+        if config.wbgt_method == 'liljegren':
+            sun_h = wbgt_liljegren(T, HR, Rs_h, hours, config, wind=wind_h, date=date)
+            shade_h = wbgt_liljegren(T, HR, Rs_shade, hours, config, wind=wind_h, date=date)
+        elif config.wbgt_method == 'bom':
+            sun_h = wbgt_from_meteo(T, HR, Rs_h, config)
+            shade_h = wbgt_from_meteo(T, HR, Rs_shade, config)
+        else:
+            raise ValueError(f'wbgt_method desconocido: {config.wbgt_method!r}')
+        return np.vstack([np.interp(steps, hours_min, sun_h), np.interp(steps, hours_min, shade_h)])
+
+    if config.uhi_mode == 'none':
+        return one(T_h, HR_h)
+    if config.uhi_mode != 'field':
+        raise ValueError(f'uhi_mode desconocido: {config.uhi_mode!r}')
+    vap =np.clip(HR_h, 1.0, 100.0) / 100.0 * es(T_h)      # presión de vapor, se conserva con el desfase
+    return np.stack([one(T_h + d, np.clip(100.0 * vap / es(T_h + d), 1.0, 100.0)) for d in config.uhi_offsets])
+
+
+def wbgt_liljegren(T, HR, Rs, hours, config: SimConfig = DEFAULT_CFG, wind=None, date: str | None = None) -> np.ndarray:
+    """WBGT exterior (°C) por el método de Liljegren et al. (2008), vía pywbgt.
+    `wind` (m/s a 10 m, por hora) y `date` (geometría solar) reemplazan a los de config si se dan."""
     import pandas as pd
     import pywbgt
     from pywbgt.liljegren import units
@@ -103,9 +142,10 @@ def wbgt_liljegren(T, HR, Rs, hours, config: SimConfig = DEFAULT_CFG) -> np.ndar
     n = len(hours)
     g = 17.27 * T / (237.7 + T) + np.log(np.clip(HR, 1.0, 100.0) / 100.0)   # punto de rocío (Magnus)
     td = 237.7 * g / (17.27 - g)
-    when = pd.DatetimeIndex(pd.Timestamp(config.ref_date)
+    when = pd.DatetimeIndex(pd.Timestamp(date or config.ref_date)
                             + pd.to_timedelta(hours - config.utc_offset_h, unit='h'))   # a UTC
-    wind = np.asarray(config.diurnal_wind_10m)[hours.astype(int) % 24]
+    wind = (np.asarray(wind, dtype=float) if wind is not None
+            else np.asarray(config.diurnal_wind_10m)[hours.astype(int) % 24])
     out = pywbgt.liljegrenWBGT(
         when, np.full(n, config.site_lat), np.full(n, config.site_lon),
         Rs * units('W/m**2'), np.full(n, config.surface_pressure_hpa) * units('hPa'),

@@ -1,0 +1,50 @@
+comunas con SAPU/SAR/SUR: 33 | sin: [13132]
+días-comuna: 20,045, excluidos por datos faltantes: 17
+
+===== TEST T (y65) | 626 días, 7 temporadas, media 1263/día =====
+RR por 10 unidades del índice = 1.0003 [0.9276, 1.0786] p=0.99
+F (índice sobre spline T_max) = 0.76, p = 0.384; dispersión=5.81
+   M0: mejora vs M0 en muestra      0.0 | LOSO-CV      0.0
+   M1: mejora vs M0 en muestra     17.3 | LOSO-CV    -64.2
+   M2: mejora vs M0 en muestra      0.0 | LOSO-CV    -32.6
+   M3: mejora vs M0 en muestra     21.7 | LOSO-CV    -94.7
+
+===== TEST A (y65) | panel 20,028 días-comuna, 33 comunas =====
+A1: desviación=35,380.5 LOSO-CV=36,441.8 dispersión=1.77
+A2: desviación=35,380.5 LOSO-CV=36,439.3 dispersión=1.77
+A3: desviación=35,379.1 LOSO-CV=36,442.5 dispersión=1.77
+A4: desviación=35,378.9 LOSO-CV=36,448.4 dispersión=1.77
+A2 - A1 (negativo = la exposición espacial ajusta mejor): en muestra +0.0 | CV -2.6
+A3 idx_city:vuln_z: coef=-0.00209 se=0.00230 p=0.364
+A4 idx_city:vuln_z: coef=-0.00251 se=0.00279 p=0.368
+A4 idx_city:k_z: coef=0.00092 se=0.00343 p=0.788
+
+===== TEST B (y65) | log RR por 10 unidades de índice_ciudad por comuna =====
+k       R2=0.00 | k: -0.0085 [-0.0537, +0.0368] p=0.705
+vuln    R2=0.03 | vuln: -0.0209 [-0.0611, +0.0194] p=0.298
+k+vuln  R2=0.04 | k: +0.0093 [-0.0482, +0.0669] p=0.743 | vuln: -0.0261 [-0.0780, +0.0259] p=0.313
+corr b~k: -0.04 | b~vuln: -0.18
+
+===== TEST T (y65_circ) | 626 días, 7 temporadas, media 68/día =====
+RR por 10 unidades del índice = 0.9843 [0.8381, 1.1559] p=0.85
+F (índice sobre spline T_max) = 2.46, p = 0.118; dispersión=1.41
+   M0: mejora vs M0 en muestra      0.0 | LOSO-CV      0.0
+   M1: mejora vs M0 en muestra     12.1 | LOSO-CV      6.7
+   M2: mejora vs M0 en muestra      0.1 | LOSO-CV     -1.4
+   M3: mejora vs M0 en muestra     15.6 | LOSO-CV      8.8
+
+===== TEST A (y65_circ) | panel 20,028 días-comuna, 33 comunas =====
+A1: desviación=24,951.2 LOSO-CV=25,432.1 dispersión=1.27
+A2: desviación=24,951.2 LOSO-CV=25,432.1 dispersión=1.27
+A3: desviación=24,951.2 LOSO-CV=25,432.6 dispersión=1.27
+A4: desviación=24,949.6 LOSO-CV=25,432.2 dispersión=1.27
+A2 - A1 (negativo = la exposición espacial ajusta mejor): en muestra +0.0 | CV +0.0
+A3 idx_city:vuln_z: coef=-0.00170 se=0.00809 p=0.833
+A4 idx_city:vuln_z: coef=-0.00701 se=0.00942 p=0.457
+A4 idx_city:k_z: coef=0.01316 se=0.01198 p=0.272
+
+===== TEST B (y65_circ) | log RR por 10 unidades de índice_ciudad por comuna =====
+k       R2=0.01 | k: +0.0523 [-0.1543, +0.2589] p=0.609
+vuln    R2=0.01 | vuln: -0.0468 [-0.2156, +0.1219] p=0.576
+k+vuln  R2=0.04 | k: +0.1165 [-0.1286, +0.3617] p=0.339 | vuln: -0.0979 [-0.2984, +0.1025] p=0.326
+corr b~k: 0.13 | b~vuln: 0.05

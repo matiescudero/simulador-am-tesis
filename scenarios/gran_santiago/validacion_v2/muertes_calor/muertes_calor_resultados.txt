@@ -1,0 +1,55 @@
+Muertes naturales 60+, residentes 34 comunas; β con 28 veranos (1997–2026 sin 2020–22); tasas con 9.0 veranos-equivalentes recientes (2015–2026); T0 = 25.5 °C
+  60-74: efecto medio +1.05%/°C | I² = 0%
+  75-84: efecto medio +2.23%/°C | I² = 0%
+  85+: efecto medio +3.06%/°C | I² = 26%
+Ciudad: 431 muertes atribuibles al calor por verano (2015–2026) | tasa ajustada mediana 0.36 por 1.000 AM
+Tasa de muertes por calor (suavizada, ajustada por edad, por 1.000 AM 60+ por verano):
+  Independencia      0.61 [0.46, 0.76]  bruta 1.17 | base 13.7 | efecto +1.52%/°C | 11.9 muertes/verano
+  San Miguel         0.50 [0.37, 0.63]  bruta 0.83 | base 10.7 | efecto +1.50%/°C | 13.8 muertes/verano
+  Recoleta           0.44 [0.33, 0.55]  bruta 0.65 | base 10.1 | efecto +1.50%/°C | 14.3 muertes/verano
+  Quinta Normal      0.44 [0.31, 0.56]  bruta 0.45 | base 10.2 | efecto +1.48%/°C | 11.2 muertes/verano
+  Puente Alto        0.42 [0.32, 0.52]  bruta 0.56 | base 9.1 | efecto +1.52%/°C | 31.8 muertes/verano
+  La Cisterna        0.41 [0.29, 0.54]  bruta 0.61 | base 10.5 | efecto +1.44%/°C | 9.7 muertes/verano
+  San Bernardo       0.41 [0.29, 0.53]  bruta 0.31 | base 10.4 | efecto +1.45%/°C | 17.7 muertes/verano
+  Lo Espejo          0.41 [0.29, 0.53]  bruta 0.41 | base 11.1 | efecto +1.45%/°C | 7.8 muertes/verano
+  Estación Central   0.39 [0.29, 0.49]  bruta 0.42 | base 8.8 | efecto +1.53%/°C | 11.3 muertes/verano
+  San Joaquín        0.38 [0.27, 0.49]  bruta 0.31 | base 9.3 | efecto +1.48%/°C | 9.2 muertes/verano
+  La Pintana         0.37 [0.27, 0.48]  bruta 0.30 | base 9.2 | efecto +1.48%/°C | 9.2 muertes/verano
+  Santiago           0.37 [0.27, 0.47]  bruta 0.31 | base 8.9 | efecto +1.47%/°C | 18.2 muertes/verano
+  Renca              0.37 [0.27, 0.47]  bruta 0.61 | base 9.0 | efecto +1.50%/°C | 8.5 muertes/verano
+  La Reina           0.37 [0.26, 0.47]  bruta 0.44 | base 8.1 | efecto +1.50%/°C | 10.2 muertes/verano
+  Providencia        0.36 [0.26, 0.47]  bruta 0.35 | base 9.6 | efecto +1.43%/°C | 15.6 muertes/verano
+  Conchalí           0.36 [0.26, 0.47]  bruta 0.33 | base 9.5 | efecto +1.45%/°C | 11.1 muertes/verano
+  P. Aguirre Cerda   0.36 [0.25, 0.47]  bruta 0.33 | base 9.8 | efecto +1.42%/°C | 9.3 muertes/verano
+  Peñalolén          0.36 [0.26, 0.46]  bruta 0.44 | base 8.5 | efecto +1.47%/°C | 15.2 muertes/verano
+  Quilicura          0.36 [0.23, 0.48]  bruta 0.36 | base 8.7 | efecto +1.43%/°C | 6.8 muertes/verano
+  Cerro Navia        0.35 [0.25, 0.46]  bruta 0.27 | base 10.1 | efecto +1.42%/°C | 9.5 muertes/verano
+  Cerrillos          0.35 [0.25, 0.46]  bruta 0.40 | base 8.8 | efecto +1.48%/°C | 5.7 muertes/verano
+  La Granja          0.34 [0.23, 0.45]  bruta 0.15 | base 9.2 | efecto +1.43%/°C | 8.3 muertes/verano
+  Ñuñoa              0.34 [0.25, 0.43]  bruta 0.20 | base 8.3 | efecto +1.45%/°C | 21.1 muertes/verano
+  Macul              0.33 [0.24, 0.43]  bruta 0.29 | base 7.8 | efecto +1.47%/°C | 10.5 muertes/verano
+  Huechuraba         0.33 [0.23, 0.43]  bruta 0.44 | base 8.7 | efecto +1.46%/°C | 5.4 muertes/verano
+  Lo Prado           0.32 [0.23, 0.42]  bruta 0.33 | base 8.7 | efecto +1.46%/°C | 7.5 muertes/verano
+  La Florida         0.32 [0.23, 0.41]  bruta 0.27 | base 8.3 | efecto +1.45%/°C | 25.9 muertes/verano
+  Lo Barnechea       0.32 [0.20, 0.43]  bruta 0.49 | base 7.0 | efecto +1.47%/°C | 5.4 muertes/verano
+  San Ramón          0.31 [0.21, 0.42]  bruta -0.49 | base 10.4 | efecto +1.38%/°C | 6.1 muertes/verano
+  El Bosque          0.31 [0.21, 0.40]  bruta 0.25 | base 8.9 | efecto +1.41%/°C | 10.3 muertes/verano
+  Pudahuel           0.30 [0.21, 0.39]  bruta 0.15 | base 8.0 | efecto +1.43%/°C | 10.6 muertes/verano
+  Maipú              0.30 [0.21, 0.40]  bruta 0.18 | base 8.1 | efecto +1.42%/°C | 26.1 muertes/verano
+  Las Condes         0.28 [0.21, 0.36]  bruta 0.30 | base 7.1 | efecto +1.45%/°C | 28.1 muertes/verano
+  Vitacura           0.26 [0.17, 0.34]  bruta 0.20 | base 6.5 | efecto +1.45%/°C | 7.9 muertes/verano
+Spearman tasa de calor (suav.) vs mortalidad de base: 0.73
+
+SIMULADOR: k_c en 195 días calurosos por temperatura (2011–2026): rango 0.71–1.19
+PRUEBA A: Spearman(k, tasa de muertes por calor) = +0.14 (p = 0.444); con la tasa bruta: +0.10
+PRUEBA B: Spearman parcial(k, tasa de calor | mortalidad de base) = -0.20 (permutación p = 0.256); Spearman(k, mortalidad de base) = +0.36
+PRUEBA C: altitud de residencia de los AM por comuna 477–875 m (→ ajuste de temperatura -1.9 a +0.7 °C)
+  residencia (principal): devianza total 401087.5 → 401088.1 (Δ +0.6); mejora en 12/34 comunas → NO aporta
+  con temperatura local: tasa de calor de la ciudad (suma) 427/verano; Spearman con el mapa principal 0.73
+  rutas simuladas (secundaria): devianza total 401087.5 → 401088.4 (Δ +0.8); mejora en 12/34 comunas → NO aporta
+
+SENSIBILIDADES
+  Muertes en la casa: Spearman con el mapa principal 0.78; I² 60-74 0%, 75-84 0%, 85+ 3%
+  Muertes 85+: Spearman con el mapa principal 0.84; I² 85+ 26%
+  β con 2011–2026: Spearman con el mapa principal 0.94
+  Por sector (bruto, ajustado por edad): Centro 0.53 (k 1.06) | Norte 0.43 (k 1.12) | Suroriente 0.40 (k 0.96) | Oriente 0.30 (k 0.75) | Sur 0.30 (k 1.08) | Poniente 0.22 (k 1.09)

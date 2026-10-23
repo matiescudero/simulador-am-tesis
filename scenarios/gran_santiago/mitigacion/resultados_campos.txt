@@ -1,0 +1,91 @@
+       campo      estrategia  km  evitada_pct  evitada_max  brecha
+      F0_alt       aleatorio 100        0.318        0.332   1.426
+      F0_alt       aleatorio 200        0.642        0.655   1.425
+      F0_alt       aleatorio 400        1.279        1.282   1.424
+      F0_alt        estatico 100        0.434        0.434   1.393
+      F0_alt        estatico 200        0.884        0.884   1.342
+      F0_alt        estatico 400        1.707        1.707   1.305
+      F0_alt           flujo 100        3.325        3.325   1.391
+      F0_alt           flujo 200        5.615        5.615   1.365
+      F0_alt           flujo 400        9.293        9.293   1.327
+      F0_alt       simulador 100        3.311        3.311   1.381
+      F0_alt       simulador 200        5.588        5.588   1.349
+      F0_alt       simulador 400        9.260        9.260   1.306
+      F0_alt     sin_arboles 100        0.389        0.389   1.423
+      F0_alt     sin_arboles 200        0.760        0.760   1.418
+      F0_alt     sin_arboles 400        1.499        1.499   1.412
+      F0_alt  vulnerabilidad 100        0.321        0.321   1.401
+      F0_alt  vulnerabilidad 200        0.676        0.676   1.369
+      F0_alt  vulnerabilidad 400        1.463        1.463   1.340
+F1_heatwatch       aleatorio 100        0.318        0.332   1.314
+F1_heatwatch       aleatorio 200        0.642        0.655   1.313
+F1_heatwatch       aleatorio 400        1.279        1.281   1.311
+F1_heatwatch        estatico 100        0.434        0.434   1.284
+F1_heatwatch        estatico 200        0.883        0.883   1.236
+F1_heatwatch        estatico 400        1.704        1.704   1.201
+F1_heatwatch           flujo 100        3.320        3.320   1.281
+F1_heatwatch           flujo 200        5.607        5.607   1.256
+F1_heatwatch           flujo 400        9.280        9.280   1.219
+F1_heatwatch       simulador 100        3.305        3.305   1.271
+F1_heatwatch       simulador 200        5.579        5.579   1.242
+F1_heatwatch       simulador 400        9.244        9.244   1.201
+F1_heatwatch simulador_campo 100        3.303        3.303   1.273
+F1_heatwatch simulador_campo 200        5.584        5.584   1.245
+F1_heatwatch simulador_campo 400        9.246        9.246   1.206
+F1_heatwatch     sin_arboles 100        0.389        0.389   1.311
+F1_heatwatch     sin_arboles 200        0.760        0.760   1.307
+F1_heatwatch     sin_arboles 400        1.498        1.498   1.301
+F1_heatwatch  vulnerabilidad 100        0.320        0.320   1.291
+F1_heatwatch  vulnerabilidad 200        0.675        0.675   1.261
+F1_heatwatch  vulnerabilidad 400        1.461        1.461   1.234
+    F2_altx3       aleatorio 100        0.316        0.329   1.676
+    F2_altx3       aleatorio 200        0.637        0.649   1.676
+    F2_altx3       aleatorio 400        1.271        1.274   1.676
+    F2_altx3        estatico 100        0.434        0.434   1.638
+    F2_altx3        estatico 200        0.885        0.885   1.580
+    F2_altx3        estatico 400        1.706        1.706   1.538
+    F2_altx3           flujo 100        3.316        3.316   1.638
+    F2_altx3           flujo 200        5.592        5.592   1.611
+    F2_altx3           flujo 400        9.257        9.257   1.572
+    F2_altx3       simulador 100        3.306        3.306   1.625
+    F2_altx3       simulador 200        5.578        5.578   1.591
+    F2_altx3       simulador 400        9.239        9.239   1.545
+    F2_altx3 simulador_campo 100        3.242        3.242   1.622
+    F2_altx3 simulador_campo 200        5.480        5.480   1.586
+    F2_altx3 simulador_campo 400        9.110        9.110   1.532
+    F2_altx3     sin_arboles 100        0.387        0.387   1.672
+    F2_altx3     sin_arboles 200        0.757        0.757   1.668
+    F2_altx3     sin_arboles 400        1.492        1.492   1.662
+    F2_altx3  vulnerabilidad 100        0.321        0.321   1.647
+    F2_altx3  vulnerabilidad 200        0.676        0.676   1.610
+    F2_altx3  vulnerabilidad 400        1.464        1.464   1.577
+      F3_lst       aleatorio 100        0.315        0.328   1.871
+      F3_lst       aleatorio 200        0.635        0.647   1.872
+      F3_lst       aleatorio 400        1.264        1.267   1.873
+      F3_lst        estatico 100        0.432        0.432   1.831
+      F3_lst        estatico 200        0.880        0.880   1.768
+      F3_lst        estatico 400        1.698        1.698   1.724
+      F3_lst           flujo 100        3.298        3.298   1.832
+      F3_lst           flujo 200        5.567        5.567   1.805
+      F3_lst           flujo 400        9.214        9.214   1.766
+      F3_lst       simulador 100        3.288        3.288   1.818
+      F3_lst       simulador 200        5.549        5.549   1.782
+      F3_lst       simulador 400        9.192        9.192   1.736
+      F3_lst simulador_campo 100        3.242        3.242   1.805
+      F3_lst simulador_campo 200        5.485        5.485   1.763
+      F3_lst simulador_campo 400        9.083        9.083   1.702
+      F3_lst     sin_arboles 100        0.386        0.386   1.867
+      F3_lst     sin_arboles 200        0.754        0.754   1.863
+      F3_lst     sin_arboles 400        1.486        1.486   1.858
+      F3_lst  vulnerabilidad 100        0.319        0.319   1.840
+      F3_lst  vulnerabilidad 200        0.673        0.673   1.801
+      F3_lst  vulnerabilidad 400        1.453        1.453   1.766
+
+[F0_alt] 400 km | simulador 9.26% vs flujo 9.29% (razón 0.996) | coincidencia 92% | H1 (el calor cambia la focalización): NO
+[F0_alt] 400 km | flujo 9.29% vs mejor rival estático/vulnerabilidad/azar 1.71% | H2 (la movilidad gana): SÍ | brecha base 1.426
+[F1_heatwatch] 400 km | simulador_campo 9.25% vs flujo 9.28% (razón 0.996) | coincidencia 92% | H1 (el calor cambia la focalización): NO
+[F1_heatwatch] 400 km | flujo 9.28% vs mejor rival estático/vulnerabilidad/azar 1.70% | H2 (la movilidad gana): SÍ | brecha base 1.314
+[F2_altx3] 400 km | simulador_campo 9.11% vs flujo 9.26% (razón 0.984) | coincidencia 84% | H1 (el calor cambia la focalización): NO
+[F2_altx3] 400 km | flujo 9.26% vs mejor rival estático/vulnerabilidad/azar 1.71% | H2 (la movilidad gana): SÍ | brecha base 1.675
+[F3_lst] 400 km | simulador_campo 9.08% vs flujo 9.21% (razón 0.986) | coincidencia 86% | H1 (el calor cambia la focalización): NO
+[F3_lst] 400 km | flujo 9.21% vs mejor rival estático/vulnerabilidad/azar 1.70% | H2 (la movilidad gana): SÍ | brecha base 1.870

@@ -1,0 +1,17 @@
+Ajuste por edad (Censo 2024: 60–74 / 75–84 / 85+)
+pesos de población de la ciudad: {'60-74': 0.703, '75-84': 0.218, '85+': 0.079}
+
+Muertes 60+ (todas las naturales)
+  nivel: rango crudo 5.7–13.1, ajustado 5.9–12.3; Spearman crudo vs ajustado 0.70; mayor cambio de puesto: Puente Alto (5→19), Las Condes (18→3), La Reina (21→6), Ñuñoa (24→8)
+  exceso: ciudad crudo +7.2%; pesos por edad {'60-74': 0.33, '75-84': 0.32, '85+': 0.34}; Spearman crudo vs ajustado 0.98
+  exceso ajustado por sector: Oriente +7.6% [+5, +11] | Centro +12.2% [+9, +15] | Norte +11.8% [+7, +17] | Poniente +2.2% [-1, +5] | Sur +6.2% [+4, +9] | Suroriente +6.4% [+3, +9]
+
+Muertes 60+ en la casa
+  nivel: rango crudo 2.9–7.1, ajustado 3.5–6.4; Spearman crudo vs ajustado 0.70; mayor cambio de puesto: Ñuñoa (28→15), La Pintana (10→23), Vitacura (18→1), Las Condes (23→3)
+  exceso: ciudad crudo +7.4%; pesos por edad {'60-74': 0.27, '75-84': 0.31, '85+': 0.42}; Spearman crudo vs ajustado 0.96
+  exceso ajustado por sector: Oriente +6.4% [+2, +10] | Centro +12.1% [+8, +17] | Norte +12.3% [+6, +19] | Poniente +1.8% [-3, +6] | Sur +7.9% [+5, +11] | Suroriente +6.0% [+2, +10]
+
+Muertes 60+ fuera de casa y hospital
+  nivel: rango crudo 0.3–0.8, ajustado 0.3–0.7; Spearman crudo vs ajustado 0.89; mayor cambio de puesto: Quilicura (22→31), Lo Barnechea (12→22), Providencia (30→20), La Reina (20→8)
+  exceso: ciudad crudo +5.6%; pesos por edad {'60-74': 0.44, '75-84': 0.28, '85+': 0.29}; Spearman crudo vs ajustado 0.81
+  exceso ajustado por sector: Oriente +8.6% [-6, +23] | Centro +15.0% [+2, +28] | Norte -3.6% [-24, +17] | Poniente +6.2% [-10, +22] | Sur -4.1% [-14, +6] | Suroriente +13.1% [-0, +27]

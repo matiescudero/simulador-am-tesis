@@ -1,0 +1,18 @@
+ variante  carga  brecha  corridas  carga_vs_principal_%
+principal 23.787   1.426       NaN                 0.000
+      T05 23.429   1.481      45.0                -1.506
+      T30 24.281   1.357      45.0                 2.074
+      D05 23.683   1.426      45.0                -0.440
+      D15 23.805   1.426      45.0                 0.075
+
+ variante  simulador  flujo  estatico  vulnerabilidad  aleatorio_1  sim/flujo  flujo/mejor_rival
+principal      9.260  9.293     1.707           1.463          NaN      0.996              5.443
+      T05     11.146 11.184     2.051           1.759        1.544      0.997              5.452
+      T30      6.741  6.767     1.246           1.066        0.929      0.996              5.433
+
+[T05] carga 23.4 (-2%) | brecha 1.48 | criterio 1 (brecha en 1,31–1,87): SÍ
+[T30] carga 24.3 (+2%) | brecha 1.36 | criterio 1 (brecha en 1,31–1,87): SÍ
+[D05] carga 23.7 (-0%) | brecha 1.43 | criterio 1 (brecha en 1,31–1,87): SÍ
+[D15] carga 23.8 (+0%) | brecha 1.43 | criterio 1 (brecha en 1,31–1,87): SÍ
+[T05] 400 km: simulador 11.15% flujo 11.18% estático 2.05% vulnerabilidad 1.76% azar 1.54% | criterio 2: SÍ
+[T30] 400 km: simulador 6.74% flujo 6.77% estático 1.25% vulnerabilidad 1.07% azar 0.93% | criterio 2: SÍ

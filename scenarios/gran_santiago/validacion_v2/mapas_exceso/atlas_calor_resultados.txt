@@ -1,0 +1,44 @@
+Umbral elegido a nivel ciudad: T0 = 25.5 °C (T máx, promedio de 3 días); días sobre el umbral: 2642 de 4081
+Ciudad: +2.1% de muertes 60+ por cada °C sobre 25.5 °C (IC95 +1.8 a +2.4%); muertes atribuibles en 28 veranos: 7517
+60-74: media +1.0%/°C | heterogeneidad entre comunas I² = 0% (Q = 33, gl 33) | τ = 0.0000
+75-84: media +2.2%/°C | heterogeneidad entre comunas I² = 0% (Q = 24, gl 33) | τ = 0.0000
+85+: media +3.1%/°C | heterogeneidad entre comunas I² = 26% (Q = 44, gl 33) | τ = 0.0094
+
+Por sector (estimación sin suavizar): Poniente: 24 muertes por calor/verano, tasa aj. 0.13 por 1.000 AM | Norte: 24 muertes por calor/verano, tasa aj. 0.26 por 1.000 AM | Suroriente: 51 muertes por calor/verano, tasa aj. 0.22 por 1.000 AM | Sur: 53 muertes por calor/verano, tasa aj. 0.20 por 1.000 AM | Oriente: 54 muertes por calor/verano, tasa aj. 0.20 por 1.000 AM | Centro: 58 muertes por calor/verano, tasa aj. 0.37 por 1.000 AM
+
+Comunas (tasa ajustada suavizada, por 1.000 AM 60+ por verano), de mayor a menor:
+          comuna  muertes_calor_por_verano  tasa_aj_1000_suav  pct_por_C_bruto  pct_por_C_lo  pct_por_C_hi
+   Independencia                      9.02               0.46             3.82          1.26          6.44
+      San Miguel                      8.79               0.32             4.37          1.67          7.15
+        Recoleta                      9.89               0.30             2.61          0.50          4.76
+   Quinta Normal                      7.75               0.30             1.64         -0.85          4.21
+       Lo Espejo                      5.23               0.28             1.74         -0.77          4.32
+Estación Central                      7.76               0.27             1.50         -0.87          3.92
+        Santiago                     13.11               0.27             0.46         -1.45          2.40
+     Providencia                     11.39               0.27             1.39         -1.17          4.02
+     La Cisterna                      6.17               0.26             3.20          0.28          6.19
+     San Joaquín                      6.24               0.26             0.65         -1.98          3.35
+P. Aguirre Cerda                      6.31               0.25             0.99         -1.50          3.53
+    San Bernardo                     10.47               0.24             0.66         -1.14          2.50
+        La Reina                      6.55               0.24             2.05         -1.28          5.48
+        Conchalí                      7.01               0.23             0.97         -1.35          3.34
+           Ñuñoa                     14.26               0.23             0.54         -1.61          2.74
+           Renca                      5.30               0.23             2.64          0.11          5.23
+     Puente Alto                     17.00               0.22             2.25          0.76          3.76
+       Cerrillos                      3.55               0.22             1.50         -1.81          4.92
+     Cerro Navia                      5.74               0.21             1.25         -1.07          3.62
+       La Granja                      5.17               0.21             0.38         -2.11          2.93
+      La Pintana                      5.23               0.21            -0.29         -2.55          2.01
+           Macul                      6.44               0.21             0.96         -1.80          3.79
+        Lo Prado                      4.58               0.20             1.57         -1.20          4.42
+       Peñalolén                      8.34               0.19             2.40          0.24          4.61
+       San Ramón                      3.75               0.19            -2.49         -5.16          0.26
+       El Bosque                      6.46               0.19             1.74         -0.50          4.04
+      La Florida                     14.83               0.18             1.91          0.31          3.53
+      Huechuraba                      2.91               0.18             3.59          0.22          7.08
+      Las Condes                     17.13               0.18             1.82         -0.25          3.93
+        Pudahuel                      6.06               0.17            -0.01         -2.24          2.28
+       Quilicura                      3.26               0.17             3.02         -0.02          6.15
+    Lo Barnechea                      2.81               0.17             4.63         -0.03          9.51
+           Maipú                     14.38               0.16             0.21         -1.32          1.76
+        Vitacura                      4.92               0.16             0.46         -3.23          4.29

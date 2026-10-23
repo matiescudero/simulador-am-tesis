@@ -1,0 +1,11 @@
+escala | unidades | AM mediana por unidad | DE de k | confiabilidad | DE "real" (sin ruido)
+celda 250 m 6677 154 0.238 0.388 0.148
+celda 500 m 2348 483 0.195 0.657 0.158
+celda 1000 m 745 1631 0.17 0.828 0.155
+celda 2000 m 226 4771 0.152 0.94 0.148
+celda 4000 m 73 12787 0.137 0.981 0.135
+manzana 4418 79 0.299 0.31 0.166
+comuna 34 26529 0.127 0.993 0.127
+celda 500 m: varianza real de k dentro de comunas = 41%
+celda 1000 m: varianza real de k dentro de comunas = 38%
+celda 2000 m: varianza real de k dentro de comunas = 30%

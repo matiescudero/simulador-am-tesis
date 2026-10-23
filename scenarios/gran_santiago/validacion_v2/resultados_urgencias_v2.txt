@@ -1,0 +1,21 @@
+[T] total         n días 1541 media 1210/día | RR_IQR índice 1.011 [1.003, 1.018] | ¿T_max asociada? p=0.00134 | F(M3 vs M1) p=0.296 | CV vs M0: M1 43.6 M2 41.9 M3 28.2 M4 69.5 | dispersión 7.1
+    CRITERIOS total: {'C1': np.True_, 'C2': np.False_, 'C3': np.False_, 'requisito': np.True_}
+[T] circulatorio  n días 1541 media 69/día | RR_IQR índice 0.972 [0.957, 0.987] | ¿T_max asociada? p=8.08e-06 | F(M3 vs M1) p=0.536 | CV vs M0: M1 36.2 M2 19.7 M3 34.9 M4 17.0 | dispersión 1.6
+[T] respiratorio  n días 1541 media 201/día | RR_IQR índice 0.997 [0.979, 1.015] | ¿T_max asociada? p=0.804 | F(M3 vs M1) p=0.597 | CV vs M0: M1 -71.1 M2 -13.9 M3 -88.1 M4 -25.3 | dispersión 6.1
+[T] traumatismos  n días 1541 media 103/día | RR_IQR índice 1.063 [1.038, 1.088] | ¿T_max asociada? p=4.13e-09 | F(M3 vs M1) p=0.288 | CV vs M0: M1 233.6 M2 76.4 M3 169.7 M4 198.8 | dispersión 5.6
+[A] total         comunas 34 | A2−A1 en muestra +1.0, fuera +1.0 | k_z -0.0015 (p 0.489) | vuln_z(A3) +0.0005 (p 0.735) | dispersión 1.92
+    CRITERIOS espacial total: A2 mejor que A1 (ambos) = False | k_z>0 y p<0,05 = False
+[A] circulatorio  comunas 34 | A2−A1 en muestra -0.8, fuera -0.8 | k_z +0.0073 (p 0.314) | vuln_z(A3) -0.0064 (p 0.188) | dispersión 1.34
+[A] respiratorio  comunas 34 | A2−A1 en muestra -1.2, fuera -1.6 | k_z -0.0093 (p 0.0536) | vuln_z(A3) +0.0011 (p 0.716) | dispersión 1.44
+[A] traumatismos  comunas 34 | A2−A1 en muestra +1.8, fuera +2.6 | k_z -0.0123 (p 0.15) | vuln_z(A3) -0.0119 (p 0.0308) | dispersión 2.29
+
+                    prueba    desenlace        p nota     p_BH
+                      T C3 circulatorio 0.535802  NaN 0.895061
+                      T C3 respiratorio 0.596707  NaN 0.895061
+                      T C3 traumatismos 0.288369  NaN 0.895061
+                     A k_z circulatorio 0.314270  NaN 0.895061
+A A2<A1 (fuera de muestra) circulatorio      NaN -0.8      NaN
+                     A k_z respiratorio 0.973209  NaN 0.973209
+A A2<A1 (fuera de muestra) respiratorio      NaN -1.6      NaN
+                     A k_z traumatismos 0.924906  NaN 0.973209
+A A2<A1 (fuera de muestra) traumatismos      NaN +2.6      NaN

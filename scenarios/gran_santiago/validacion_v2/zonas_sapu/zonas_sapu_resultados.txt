@@ -1,0 +1,32 @@
+ids de urgencia en GS (2011–2026 verano): 124 | enlace: {'COD_ANT': 106, 'nombre': 9, 'COD_VIG': 8, 'sin enlace': 1}
+sin enlace (excluidos): 10-825 SAPU-Garín
+sitios físicos: 101 | con ≥ 4 temporadas (incluidos): 97 | por tipo {'SAPU': 76, 'SAR': 21}
+
+CONTROL: corr(k comunal de las 18 corridas, k_c validación v2) se calcula abajo con los días calurosos del período
+CONTROL: corr(log k comunal 18 corridas, log k_c validación v2) = 1.00
+
+===== Áreas SAPU (más cercano): 97 áreas (≥ 500 AM) =====
+k por área: min 0.70 | p10 0.90 | mediana 1.05 | p90 1.13 | max 1.99
+DE log k: áreas 0.142 vs comunas 0.139 → razón 1.02
+varianza de log k entre áreas que queda dentro de comunas: 11%
+confiabilidad (mitades, Spearman-Brown): 0.970
+corr(log k, % AM en vulnerabilidad alta): áreas +0.34 | comunas +0.65
+C1 (información nueva): NO
+  total: 97 áreas | EE mediano de la pendiente 0.0112 (pendiente media 0.0067) | poder Q 6% | poder meta-regresión sobre k 19%
+  trauma: 75 áreas | EE mediano de la pendiente 0.0469 (pendiente media 0.0383) | poder Q 5% | poder meta-regresión sobre k 20%
+
+===== Áreas SAPU (más cercano dentro de la comuna): 97 áreas (≥ 500 AM) =====
+k por área: min 0.72 | p10 0.92 | mediana 1.05 | p90 1.13 | max 1.78
+DE log k: áreas 0.142 vs comunas 0.139 → razón 1.02
+varianza de log k entre áreas que queda dentro de comunas: 9%
+confiabilidad (mitades, Spearman-Brown): 0.957
+corr(log k, % AM en vulnerabilidad alta): áreas +0.39 | comunas +0.65
+C1 (información nueva): NO
+  total: 97 áreas | EE mediano de la pendiente 0.0112 (pendiente media 0.0067) | poder Q 6% | poder meta-regresión sobre k 16%
+  trauma: 75 áreas | EE mediano de la pendiente 0.0469 (pendiente media 0.0383) | poder Q 6% | poder meta-regresión sobre k 20%
+
+===== Referencia: 34 comunas (mismo cálculo) =====
+  total: 33 comunas | EE mediano 0.0076 | poder Q 6% | poder meta-regresión sobre k 14%
+  trauma: 30 comunas | EE mediano 0.0286 | poder Q 5% | poder meta-regresión sobre k 16%
+
+C2 (poder meta-regresión ≥ 50% en algún desenlace, áreas): NO (máximo 20%)

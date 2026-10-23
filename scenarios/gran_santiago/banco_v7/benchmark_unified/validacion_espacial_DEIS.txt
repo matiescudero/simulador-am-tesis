@@ -1,0 +1,20 @@
+panel: 86,360 filas, 155,309 muertes, 2540 días
+
+===== TEST A (panel comuna × día) =====
+A1: desviación=97,836.2  LOSO-CV=99,017.8  dispersión=1.01
+A2: desviación=97,845.5  LOSO-CV=99,031.1  dispersión=1.01
+A3: desviación=97,835.8  LOSO-CV=99,017.5  dispersión=1.01
+A4: desviación=97,833.9  LOSO-CV=99,017.4  dispersión=1.01
+A2 - A1 (negativo = la exposición espacial ajusta mejor): en muestra +9.3 | CV +13.3
+A3 idx_city:vuln_z: coef=-0.00210 se=0.00359 p=0.559
+A4 idx_city:vuln_z: coef=0.00255 se=0.00491 p=0.604
+A4 idx_city:k_z: coef=-0.00664 se=0.00480 p=0.166
+F(A4 vs A3: k_c sobre vulnerabilidad) = 1.92, p = 0.166
+
+===== TEST B (meta-regresión, log RR por 10 unidades de índice_ciudad) =====
+k       R2=0.12 | k: -0.0722 [-0.1423, -0.0021] p=0.044
+vuln    R2=0.04 | vuln: -0.0429 [-0.1176, +0.0318] p=0.250
+k+vuln  R2=0.12 | k: -0.0813 [-0.1787, +0.0161] p=0.099 | vuln: +0.0137 [-0.0857, +0.1130] p=0.781
+corr ponderada simple b~k: -0.51 | b~vuln: -0.34
+
+[exited with code 0]

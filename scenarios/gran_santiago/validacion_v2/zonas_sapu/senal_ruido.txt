@@ -1,0 +1,12 @@
+días de verano analizados 1940 | días calurosos (10% más alto) 194
+muertes 60+ por día (ciudad): media 68.0
+ÍNDICE EN EL TIEMPO: día caluroso típico / día mediano = 2.5 veces | P90/P10 de días = 15.9
+ÍNDICE EN EL ESPACIO: comuna más alta / más baja (k) = 1.62 | DE de k = 0.127
+
+TIEMPO: muertes en días calurosos 14108; exceso atribuible al índice ≈ 1026 | ruido aleatorio (raíz) ≈ 119 → señal/ruido ≈ 8.6
+
+ESPACIO (escenario generoso: TODO el exceso sigue a k): muertes en días calurosos por comuna, mediana 344
+  diferencia que el modelo predice por comuna (vs sin patrón): mediana |2.0| muertes en 15 veranos, máx 15.5
+  ruido aleatorio por comuna: mediana 19 muertes → señal/ruido mediana 0.11
+  mejor contraste posible, 6 comunas del oriente juntas: -45 muertes vs ruido 52 → -0.86
+  si solo el 25% del exceso pasara por caminar: oriente -11 vs ruido 52

@@ -1,0 +1,20 @@
+[completo] días 3968 (1997-01-03–2026-03-31), comunas 34, corr(k_c, vuln_c) = 0.64
+panel: 404,736 filas, 233,836 muertes, 102 estratos
+
+===== TEST A [completo] =====
+A1: desviación 394,928.2 | LOSO-CV 391,670.5 | dispersión 1.004
+A2: desviación 394,936.5 | LOSO-CV 391,677.5 | dispersión 1.004
+A3: desviación 394,927.9 | LOSO-CV 391,671.7 | dispersión 1.004
+A4: desviación 394,927.9 | LOSO-CV 391,673.6 | dispersión 1.004
+A2 − A1 (negativo = la exposición espacial del simulador explica mejor): en muestra +8.30 | fuera de muestra +7.01
+CRITERIO 1 (A2 mejor que A1 en muestra Y fuera de muestra): NO
+A3 idx_city:vuln_z: coef -0.0012 (se 0.0021, p 0.589)
+A4 idx_city:vuln_z: coef -0.0013 (se 0.0029, p 0.647)
+A4 idx_city:k_z: coef +0.0002 (se 0.0028, p 0.934)
+CRITERIO 2 (k_z > 0 con p < 0,05 en A4): NO
+efecto por edad en A1 (log RR por 1 DE del índice de ciudad): {'idx_city:C(edad)[60-74]': 0.0211, 'idx_city:C(edad)[75-84]': 0.03, 'idx_city:C(edad)[85+]': 0.0489}
+
+===== TEST B [completo]: log RR por 1 DE del índice de ciudad, por comuna × edad =====
+k         | k: -0.0009 [-0.0059, +0.0040] p=0.711
+vuln      | vuln: +0.0001 [-0.0049, +0.0051] p=0.983
+k + vuln  | k: -0.0017 [-0.0084, +0.0049] p=0.607 | vuln: +0.0012 [-0.0055, +0.0080] p=0.719

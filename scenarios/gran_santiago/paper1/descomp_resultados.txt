@@ -1,0 +1,22 @@
+unidad        campo  corridas  unidades  con_carga  carga_media  cv_carga  s_participacion  s_duracion  s_intensidad  R2_vs_FLAT  spearman_vs_FLAT
+  ZONA       F0_alt        45      1633       1633       23.796     0.180            0.471       0.136         0.393       0.729             0.851
+  ZONA F1_heatwatch        45      1633       1633       23.808     0.167            0.522       0.173         0.305       0.781             0.873
+  ZONA     F2_altx3        45      1633       1633       23.785     0.253            0.300       0.003         0.698       0.421             0.651
+  ZONA       F3_lst        45      1633       1633       23.940     0.253            0.283       0.050         0.667       0.498             0.690
+  ZONA         FLAT        45      1633       1633       23.750     0.133            0.608       0.355         0.037         NaN               NaN
+   CUT       F0_alt        45        34         34       23.787     0.127            0.358      -0.041         0.683       0.687             0.736
+   CUT F1_heatwatch        45        34         34       23.798     0.106            0.485      -0.082         0.597       0.703             0.726
+   CUT     F2_altx3        45        34         34       23.777     0.214            0.205      -0.070         0.865       0.386             0.500
+   CUT       F3_lst        45        34         34       23.931     0.204            0.206      -0.027         0.822       0.588             0.574
+   CUT         FLAT        45        34         34       23.741     0.052            0.783       0.211         0.006         NaN               NaN
+
+[ZONA] F0_alt vs FLAT: r = 0.854, R² = 0.729, Spearman = 0.851
+[ZONA] F1_heatwatch vs FLAT: r = 0.884, R² = 0.781, Spearman = 0.873
+[ZONA] F2_altx3 vs FLAT: r = 0.649, R² = 0.421, Spearman = 0.651
+[ZONA] F3_lst vs FLAT: r = 0.706, R² = 0.498, Spearman = 0.690
+[CUT] F0_alt vs FLAT: r = 0.829, R² = 0.687, Spearman = 0.736
+[CUT] F1_heatwatch vs FLAT: r = 0.838, R² = 0.703, Spearman = 0.726
+[CUT] F2_altx3 vs FLAT: r = 0.621, R² = 0.386, Spearman = 0.500
+[CUT] F3_lst vs FLAT: r = 0.767, R² = 0.588, Spearman = 0.574
+[ZONA] Spearman(carga simulada F0, índice estático E1) = 0.384 | zonas en el 20% superior de ambos: 22% del 20% superior simulado
+[ZONA] Spearman(carga F0, % de mayores en manzanas de vulnerabilidad alta) = 0.338

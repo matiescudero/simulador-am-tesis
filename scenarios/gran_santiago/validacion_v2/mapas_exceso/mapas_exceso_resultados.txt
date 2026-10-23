@@ -1,0 +1,40 @@
+EXPLORATORIO — mapas de exceso en días calurosos vs carga simulada (k). Placebo: días al azar no calurosos.
+veranos 2011–2026 (sin 2020–2022): 1940 días | k_c: Spearman con vulnerabilidad +0.49
+[índice simulado, 10% más caluroso] Muertes 60+ naturales: O/E ciudad 1.058 | Spearman(O/E, k) -0.15 (placebo 95%: -0.30 a +0.32; p=0.81) | Spearman(O/E, vuln) -0.12
+[índice simulado, 10% más caluroso] Muertes 60+ circulatorias: O/E ciudad 1.085 | Spearman(O/E, k) -0.31 (placebo 95%: -0.31 a +0.35; p=0.98) | Spearman(O/E, vuln) +0.11
+[índice simulado, 10% más caluroso] Muertes 60+ respiratorias: O/E ciudad 1.052 | Spearman(O/E, k) -0.13 (placebo 95%: -0.33 a +0.30; p=0.79) | Spearman(O/E, vuln) -0.14
+[índice simulado, 10% más caluroso] Muertes 60+ fuera de casa y hospital: O/E ciudad 1.032 | Spearman(O/E, k) -0.12 (placebo 95%: -0.30 a +0.35; p=0.79) | Spearman(O/E, vuln) +0.11
+[índice simulado, 10% más caluroso] Muertes 60-74 naturales: O/E ciudad 0.989 | Spearman(O/E, k) +0.15 (placebo 95%: -0.34 a +0.34; p=0.23) | Spearman(O/E, vuln) +0.09
+[índice simulado, 10% más caluroso] Muertes 75-84 naturales: O/E ciudad 1.022 | Spearman(O/E, k) -0.15 (placebo 95%: -0.35 a +0.37; p=0.84) | Spearman(O/E, vuln) -0.11
+[índice simulado, 10% más caluroso] Muertes 85+ naturales: O/E ciudad 1.055 | Spearman(O/E, k) -0.36 (placebo 95%: -0.34 a +0.29; p=0.98) | Spearman(O/E, vuln) -0.31
+[índice simulado, 10% más caluroso] Urgencias 65+ total: O/E ciudad 0.983 | Spearman(O/E, k) +0.02 (placebo 95%: -0.26 a +0.37; p=0.71) | Spearman(O/E, vuln) -0.11
+[índice simulado, 10% más caluroso] Urgencias 65+ traumatismos: O/E ciudad 1.016 | Spearman(O/E, k) -0.35 (placebo 95%: -0.28 a +0.36; p=1.00) | Spearman(O/E, vuln) -0.29
+[índice simulado, 10% más caluroso] Urgencias 65+ respiratorias: O/E ciudad 0.921 | Spearman(O/E, k) -0.04 (placebo 95%: -0.25 a +0.38; p=0.71) | Spearman(O/E, vuln) -0.19
+[índice simulado, 10% más caluroso] Urgencias 65+ circulatorias: O/E ciudad 0.973 | Spearman(O/E, k) +0.28 (placebo 95%: -0.31 a +0.40; p=0.14) | Spearman(O/E, vuln) +0.06
+[índice simulado, 5% más caluroso] Muertes 60+ naturales: O/E ciudad 1.071 | Spearman(O/E, k) -0.16 (placebo 95%: -0.33 a +0.36; p=0.84) | Spearman(O/E, vuln) +0.02
+[índice simulado, 5% más caluroso] Muertes 60+ circulatorias: O/E ciudad 1.075 | Spearman(O/E, k) -0.13 (placebo 95%: -0.34 a +0.35; p=0.80) | Spearman(O/E, vuln) +0.16
+[índice simulado, 5% más caluroso] Muertes 60+ respiratorias: O/E ciudad 1.084 | Spearman(O/E, k) -0.06 (placebo 95%: -0.31 a +0.36; p=0.62) | Spearman(O/E, vuln) -0.19
+[índice simulado, 5% más caluroso] Muertes 60+ fuera de casa y hospital: O/E ciudad 1.092 | Spearman(O/E, k) +0.33 (placebo 95%: -0.40 a +0.38; p=0.04) | Spearman(O/E, vuln) +0.12
+[índice simulado, 5% más caluroso] Muertes 60-74 naturales: O/E ciudad 0.990 | Spearman(O/E, k) +0.17 (placebo 95%: -0.35 a +0.32; p=0.13) | Spearman(O/E, vuln) +0.18
+[índice simulado, 5% más caluroso] Muertes 75-84 naturales: O/E ciudad 1.028 | Spearman(O/E, k) -0.19 (placebo 95%: -0.31 a +0.34; p=0.86) | Spearman(O/E, vuln) -0.31
+[índice simulado, 5% más caluroso] Muertes 85+ naturales: O/E ciudad 1.056 | Spearman(O/E, k) -0.25 (placebo 95%: -0.37 a +0.37; p=0.93) | Spearman(O/E, vuln) -0.19
+[índice simulado, 5% más caluroso] Urgencias 65+ total: O/E ciudad 0.987 | Spearman(O/E, k) +0.01 (placebo 95%: -0.28 a +0.44; p=0.63) | Spearman(O/E, vuln) +0.03
+[índice simulado, 5% más caluroso] Urgencias 65+ traumatismos: O/E ciudad 0.978 | Spearman(O/E, k) -0.18 (placebo 95%: -0.34 a +0.36; p=0.88) | Spearman(O/E, vuln) -0.09
+[índice simulado, 5% más caluroso] Urgencias 65+ respiratorias: O/E ciudad 0.926 | Spearman(O/E, k) +0.20 (placebo 95%: -0.32 a +0.38; p=0.20) | Spearman(O/E, vuln) +0.23
+[índice simulado, 5% más caluroso] Urgencias 65+ circulatorias: O/E ciudad 0.988 | Spearman(O/E, k) +0.12 (placebo 95%: -0.40 a +0.39; p=0.27) | Spearman(O/E, vuln) +0.06
+[T máx, 10% más caluroso] Muertes 60+ naturales: O/E ciudad 1.055 | Spearman(O/E, k) +0.30 (placebo 95%: -0.30 a +0.36; p=0.05) | Spearman(O/E, vuln) +0.23
+[T máx, 10% más caluroso] Muertes 60+ circulatorias: O/E ciudad 1.077 | Spearman(O/E, k) +0.17 (placebo 95%: -0.34 a +0.35; p=0.21) | Spearman(O/E, vuln) +0.51
+[T máx, 10% más caluroso] Muertes 60+ respiratorias: O/E ciudad 1.075 | Spearman(O/E, k) -0.00 (placebo 95%: -0.32 a +0.26; p=0.52) | Spearman(O/E, vuln) -0.04
+[T máx, 10% más caluroso] Muertes 60+ fuera de casa y hospital: O/E ciudad 1.193 | Spearman(O/E, k) -0.17 (placebo 95%: -0.33 a +0.42; p=0.83) | Spearman(O/E, vuln) -0.04
+[T máx, 10% más caluroso] Muertes 60-74 naturales: O/E ciudad 1.008 | Spearman(O/E, k) +0.16 (placebo 95%: -0.35 a +0.29; p=0.17) | Spearman(O/E, vuln) +0.15
+[T máx, 10% más caluroso] Muertes 75-84 naturales: O/E ciudad 1.020 | Spearman(O/E, k) +0.03 (placebo 95%: -0.28 a +0.30; p=0.44) | Spearman(O/E, vuln) +0.07
+[T máx, 10% más caluroso] Muertes 85+ naturales: O/E ciudad 1.038 | Spearman(O/E, k) -0.21 (placebo 95%: -0.35 a +0.32; p=0.90) | Spearman(O/E, vuln) -0.07
+[T máx, 10% más caluroso] Urgencias 65+ total: O/E ciudad 0.981 | Spearman(O/E, k) -0.16 (placebo 95%: -0.36 a +0.39; p=0.89) | Spearman(O/E, vuln) -0.35
+[T máx, 10% más caluroso] Urgencias 65+ traumatismos: O/E ciudad 1.018 | Spearman(O/E, k) -0.19 (placebo 95%: -0.31 a +0.42; p=0.86) | Spearman(O/E, vuln) -0.27
+[T máx, 10% más caluroso] Urgencias 65+ respiratorias: O/E ciudad 0.941 | Spearman(O/E, k) -0.04 (placebo 95%: -0.30 a +0.44; p=0.69) | Spearman(O/E, vuln) +0.02
+[T máx, 10% más caluroso] Urgencias 65+ circulatorias: O/E ciudad 0.941 | Spearman(O/E, k) +0.01 (placebo 95%: -0.32 a +0.45; p=0.54) | Spearman(O/E, vuln) +0.06
+
+Pruebas: 33. Con p<0,05 esperaríamos ~1.7 por azar; observadas: 2.
+
+NIVEL (todas las muertes de verano por 1.000 AM): rango 5.8–14.6 | Spearman con k -0.01 | con vulnerabilidad +0.29
+EXCESO en días calurosos (O−E) por 1.000 AM en 15 veranos: rango -0.77 a +2.54; total ciudad +772 muertes

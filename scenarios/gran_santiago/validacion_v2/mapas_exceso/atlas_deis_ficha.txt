@@ -1,0 +1,52 @@
+FICHA DE DATOS — atlas DEIS (descriptivo, sin simulador)
+Día caluroso: promedio de 3 días de T máx (ERA5-Land, celda centro) en el 10% más alto de los días de verano.
+
+Muertes 60+ (todas las naturales)
+  datos: Causas naturales CIE-10; cualquier lugar
+  período: 1996–2026 (sin 2020–22), 28 veranos, nov–mar
+  casos en los veranos: 239,811 | en días calurosos: 27,663 (412 días; T máx media 30.1 °C vs 26.1 °C en todos los días de verano)
+  exceso ciudad en días calurosos: O/E = 1.072 → +7.2%
+  comunas con < 20 casos en días calurosos: ninguna
+
+Muertes 60+ en la casa
+  datos: Causas naturales; lugar = casa habitación
+  período: 1996–2026 (sin 2020–22), 28 veranos, nov–mar
+  casos en los veranos: 130,716 | en días calurosos: 15,208 (412 días; T máx media 30.1 °C vs 26.1 °C en todos los días de verano)
+  exceso ciudad en días calurosos: O/E = 1.074 → +7.4%
+  comunas con < 20 casos en días calurosos: ninguna
+
+Muertes 60+ fuera de casa y hospital
+  datos: Causas naturales; lugar = "Otro" (ni casa ni hospital)
+  período: 1996–2026 (sin 2020–22), 28 veranos, nov–mar
+  casos en los veranos: 12,931 | en días calurosos: 1,541 (412 días; T máx media 30.1 °C vs 26.1 °C en todos los días de verano)
+  exceso ciudad en días calurosos: O/E = 1.084 → +8.4%
+  comunas con < 20 casos en días calurosos: Cerrillos, Huechuraba, Renca, Vitacura
+
+Muertes 85+ (naturales)
+  datos: Causas naturales; 85 años o más
+  período: 1996–2026 (sin 2020–22), 28 veranos, nov–mar
+  casos en los veranos: 77,963 | en días calurosos: 9,714 (412 días; T máx media 30.1 °C vs 26.1 °C en todos los días de verano)
+  exceso ciudad en días calurosos: O/E = 1.095 → +9.5%
+  comunas con < 20 casos en días calurosos: ninguna
+
+Urgencias 65+ total (SAPU/SAR/SUR)
+  datos: Atenciones de urgencia 65+, comuna del establecimiento
+  período: 2010–2026 (sin 2020–22), 15 veranos, nov–mar
+  casos en los veranos: 2,254,036 | en días calurosos: 241,203 (209 días; T máx media 30.5 °C vs 26.5 °C en todos los días de verano)
+  exceso ciudad en días calurosos: O/E = 0.978 → -2.2%
+  comunas con < 20 casos en días calurosos: ninguna
+
+Urgencias 65+ por traumatismos
+  datos: Traumatismos y envenenamientos (S00–T98), 65+
+  período: 2010–2026 (sin 2020–22), 15 veranos, nov–mar
+  casos en los veranos: 187,834 | en días calurosos: 21,918 (209 días; T máx media 30.5 °C vs 26.5 °C en todos los días de verano)
+  exceso ciudad en días calurosos: O/E = 1.022 → +2.2%
+  comunas con < 20 casos en días calurosos: Vitacura
+
+EXCESO POR SECTOR en días calurosos (IC 95%):
+Muertes 60+ (todas las naturales): Centro +12.2% [+9, +16] (n=4446) | Norte +11.4% [+7, +16] (n=2121) | Oriente +8.0% [+5, +11] (n=5341) | Poniente +2.1% [-1, +5] (n=3892) | Sur +6.1% [+4, +9] (n=6884) | Suroriente +6.3% [+3, +9] (n=4979)
+Muertes 60+ en la casa: Centro +12.1% [+8, +17] (n=2336) | Norte +12.0% [+6, +19] (n=1144) | Oriente +7.2% [+4, +11] (n=3188) | Poniente +1.6% [-3, +6] (n=2108) | Sur +7.7% [+4, +11] (n=3841) | Suroriente +6.2% [+2, +10] (n=2591)
+Muertes 60+ fuera de casa y hospital: Centro +16.7% [+4, +30] (n=317) | Norte +2.9% [-16, +25] (n=100) | Oriente +10.2% [-2, +23] (n=310) | Poniente +6.2% [-9, +23] (n=181) | Sur -1.7% [-12, +9] (n=358) | Suroriente +16.0% [+3, +31] (n=275)
+Muertes 85+ (naturales): Centro +18.9% [+13, +25] (n=1635) | Norte +15.0% [+6, +25] (n=582) | Oriente +8.8% [+5, +13] (n=2685) | Poniente +0.7% [-5, +7] (n=1092) | Sur +7.7% [+3, +12] (n=2159) | Suroriente +8.9% [+4, +14] (n=1561)
+Urgencias 65+ total (SAPU/SAR/SUR): Centro -3.3% [-5, -2] (n=23142) | Norte -0.3% [-1, +1] (n=32114) | Oriente -1.6% [-3, -0] (n=20739) | Poniente -3.6% [-5, -3] (n=39020) | Sur -1.9% [-3, -1] (n=79271) | Suroriente -2.7% [-4, -2] (n=46917)
+Urgencias 65+ por traumatismos: Centro -6.5% [-10, -3] (n=2741) | Norte +2.1% [-2, +6] (n=2907) | Oriente +6.5% [+2, +11] (n=1858) | Poniente +1.5% [-2, +5] (n=3886) | Sur +0.9% [-2, +3] (n=6357) | Suroriente +9.8% [+6, +13] (n=4169)

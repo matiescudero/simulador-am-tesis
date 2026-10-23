@@ -1,0 +1,13 @@
+condition_id,family,label,principal_or_sensitivity,heat_field,exposure_metric,hot_day_behavior,mobility_model
+1,Exposure metric,niosh0,sensitivity,elevation,niosh0,none,principal
+2,Exposure metric,niosh15,sensitivity,elevation,niosh15,none,principal
+3,Hot-day behaviour,B1,sensitivity,elevation,NIOSH-3,B1,principal
+4,Hot-day behaviour,B2,sensitivity,elevation,NIOSH-3,B2,principal
+5,Principal,none,principal,elevation,NIOSH-3,none,principal
+6,Exposure metric,u24,sensitivity,elevation,u24,none,principal
+7,Exposure metric,u26,sensitivity,elevation,u26,none,principal
+8,Mobility model,stochastic destinations,sensitivity,elevation,NIOSH-3,none,stochastic destinations
+9,Mobility model,non-shortest routes,sensitivity,elevation,NIOSH-3,none,non-shortest routes
+10,Heat field,F1_heatwatch,sensitivity,F1_heatwatch,NIOSH-3,none,principal
+11,Heat field,F2_altx3,sensitivity,F2_altx3,NIOSH-3,none,principal
+12,Heat field,F3_lst,sensitivity,F3_lst,NIOSH-3,none,principal
