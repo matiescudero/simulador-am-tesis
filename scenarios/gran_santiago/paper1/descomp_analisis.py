@@ -87,18 +87,7 @@ print(txt)
 out.to_csv(P / 'descomp_resultados.csv', index=False)
 (P / 'descomp_resultados.txt').write_text(txt, encoding='utf-8')
 
-# ── Figure 3: simulated burden vs static index (zones) ──
-zg = manz[['ZONA', 'geometry']].dissolve('ZONA').join(zt[['B', 'E1']], how='inner').to_crs(32719)
-FIG.mkdir(parents=True, exist_ok=True)
-fig, ax = plt.subplots(1, 2, figsize=(7.4, 4.2))     # printed at the 5.4 in text width
-for a_, col, ttl, lab in [(ax[0], 'B', '(a) Simulated walking heat burden', '°C·min above threshold per older adult per day'),
-                          (ax[1], 'E1', '(b) Static vulnerability–greenness index', 'index (z-score sum)')]:
-    q = zg[col].rank(pct=True)
-    zg.assign(q=q).plot(column='q', cmap='cividis', ax=a_, linewidth=0, legend=True, rasterized=True,
-                        legend_kwds={'shrink': 0.6, 'label': 'percentile across zones'})
-    a_.set_title(ttl, fontsize=9.5, loc='left'); a_.set_axis_off()
-fig.text(0.5, 0.14, f'Census zones with ≥{NMIN} older adults. Spearman rank correlation between panels: {rs_e1:.2f}', ha='center', fontsize=8.5)
-fig.savefig(FIG / 'fig_map.pdf', bbox_inches='tight', dpi=300); fig.savefig(P / 'fig_map.png', dpi=150, bbox_inches='tight')
+# Figure 3 (agreement map of priority zones) is drawn by figura3.py from descomp_zonas.parquet.
 
 # ── Figure 4: decomposition ──
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.6))
@@ -118,5 +107,5 @@ for k, lab, c in [('s_participacion', 'Participation (walkers per older adult)',
 ax[1].set_xlabel('Share of between-zone variance of log burden'); ax[1].legend(fontsize=7, loc='upper center', bbox_to_anchor=(0.5, -0.16), ncol=2, frameon=False)
 ax[1].set_title('(b) Decomposition by spatial heat field', fontsize=10); ax[1].invert_yaxis()
 plt.tight_layout()
-fig.savefig(FIG / 'figS_decomp.pdf', bbox_inches='tight'); fig.savefig(P / 'figS_decomp.png', dpi=150, bbox_inches='tight')
+fig.savefig(P / 'figS_decomp_borrador.png', dpi=150, bbox_inches='tight')   # the published Figure S2 is drawn by figuras_suplemento.py
 print('figuras guardadas')

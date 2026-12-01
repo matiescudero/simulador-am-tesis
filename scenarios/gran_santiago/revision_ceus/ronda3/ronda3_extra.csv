@@ -1,0 +1,11 @@
+key,value
+ramp_base_change_pct,0.00729837185673432
+ramp_jaccard_sim,0.9904504878555117
+ramp_cut_change_min,-2.822568290178906
+ramp_cut_change_max,0.7265124984527471
+net_share_canopy_ge_30,7.78916603882541
+net_share_canopy_ge_50,2.7160140791959497
+net_share_canopy_ge_70,0.8608270305826533
+v2_blocks_changed_pct,18.843457943925234
+v2_older_changed_pct,17.129349184908005
+v2_spearman,0.9353823969680136

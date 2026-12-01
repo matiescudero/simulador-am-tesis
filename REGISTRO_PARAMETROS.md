@@ -63,3 +63,11 @@ Creado el 8-oct-2026.
 | Densidad de arbolado de calle para convertir km en árboles | ~1 árbol cada 10 m de calle (100 por km) | Barcelona, AdapteCCa (caso práctico); SUPUESTO para Santiago, solo para dar escala, no entra a la simulación |
 | Presupuesto chico | 20 km (~2.000 árboles) | Diseño: escala de un corredor o comuna (cf. eje de 20 km del programa Arbolado Urbano del GORE RM, 2024) |
 | Referencia de escala de programa real | 30.000 árboles en la 1ª etapa; meta de 200.000 | GORE RM, programa Arbolado Urbano (prensa 2024; VERIFICAR documento oficial) |
+
+### 2026-11-10 — Sensibilidades pedidas por la profesora guía (paper 1; `revision_ceus/rev_ronda3.py`, `protocolo_ronda3.md`)
+| Parámetro | Valor | Fuente / estatus |
+|---|---|---|
+| Meta de copa al plantar | 50% del largo del tramo | SUPUESTO, sin fuente (solo 2,7% de la red tiene hoy esa cobertura). Sensibilidad con 30% y 70%: flujo evita 5,5% / 13,0% (9,3% con 50%); flujo / mejor rival 3,9× / 4,0× → robusto en la comparación, no en la magnitud |
+| Forma horaria del gradiente por altitud | escalón 12–20 h | SUPUESTO de forma. Sensibilidad con rampa lineal de 2 h en cada extremo (0,5 × γ a las 11 y 21 h): carga comunal −2,8% a +0,7%, total +0,01%, % evitado sin cambio → robusto |
+| Índice de vulnerabilidad sin % 60+ ni % camina al trabajo | 5 componentes en vez de 7 | Prueba de sensibilidad: 19% de las manzanas cambia de tercil (Spearman 0,94); reglas y medidas que usan el índice casi sin cambio. NO se regeneró la capa de movilidad |
+| Días calurosos (calibración SINCA) | T máx. ERA5 ≥ 30 °C | Definición usada en `calibracion_temperatura_sinca.txt`; ahora explícita en el paper (§5.1) |

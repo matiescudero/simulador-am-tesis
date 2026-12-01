@@ -41,6 +41,7 @@ for k, b in zip('ABC', ['60-69', '70-79', '80+']):
     mac(f'speed{k}', f'{v:.1f}', SC, f'm/min, {b} (Bohannon & Andrews 2011)')
     M = cfg.niosh_body_mass_kg * (cfg.niosh_rest_w_per_kg + cfg.niosh_walk_cost_j_kg_m * v / 60)
     mac(f'thr{k}', f'{59.9 - 14.1 * math.log10(M) - cfg.older_adult_decrement:.1f}', SC, f'°C WBGT, NIOSH RAL(M) − {cfg.older_adult_decrement:g}, {b}; M = {M:.0f} W')
+    mac(f'met{k}', f'{M:.0f}', SC, f'W, metabolic rate while walking, 70-kg walker, {b}')
 mac('thrDecrement', f'{cfg.older_adult_decrement:g}', SC)
 beta = [b for b in cfg.uhi_beta_by_hour if b != 0]
 mac('lapse', f'{-1000 * beta[0]:.1f}', SC, '°C/km')
@@ -63,13 +64,13 @@ mac('nPairs', num(len(wk[['origin_node', 'dest_node']].drop_duplicates()), 0), W
 for nm, k in [('purpCommerce', 'comercio'), ('purpGreen', 'areas_verdes'), ('purpHealth', 'salud')]:
     mac(nm, f'{100 * (wk.purpose_group_model == k).mean():.0f}', WK, '% of walkers')
 for nm, k in [('ageA', '60-69'), ('ageB', '70-79'), ('ageC', '80+')]:
-    mac(nm, f'{100 * (wk.age_band == k).mean():.0f}', WK, '% of walkers')
+    mac(nm, f'{100 * (wk.age_band == k).mean():.1f}', WK, '% of walkers (one decimal so that the three bands add to 100)')
 mac('routeMedian', num(wk.route_length_m.median(), 0), WK, 'm, one way')
 mac('routeIQR', f'{num(wk.route_length_m.quantile(.25), 0)}--{num(wk.route_length_m.quantile(.75), 0)}', WK, 'm')
 mac('routeMax', num(4500, 0), 'config.py UMBRAL_CAMINATA_M', 'm, routes above discarded')
 mac('shadeMean', f'{100 * wk.shade_route.mean():.0f}', WK, '% of route length under canopy, mean')
 mac('carShare', f'{100 * wk.car.mean():.0f}', WK, '% of walkers with a car in the household')
-mac('elevRange', f'{wk.elev_route.min():.0f}--{wk.elev_route.max():.0f}', WK, 'm, route mean elevation')
+mac('elevRange', f'{wk.elev_route.min():.0f} to {wk.elev_route.max():.0f}', WK, 'm, route mean elevation')
 BT = BEN / 'bias_table_era5s.csv'; bt = pd.read_csv(BT, index_col=0)
 mac('biasDayMax', f'{bt.iloc[:, 9:21].values.max():.1f}', BT, '°C, max station-minus-ERA5-Land 09–20 h')
 mac('biasNightMin', neg(bt.iloc[:, list(range(0, 7))].values.min(), 1), BT, '°C, min 00–06 h')
@@ -276,6 +277,9 @@ if RV.exists():
         mac(f'gapRev{nm}', f"{p0.loc[(r, 400), 'gap']:.2f}", RV, f'municipal disparity after 400 km, {r}')
         mac(f'hvRev{nm}', f"{p0.loc[(r, 400), 'highvuln_benefiting_pct']:.0f}", RV, f'% high-vulnerability walkers gaining shade, {r}')
         mac(f'wbRev{nm}', f"{p0.loc[(r, 400), 'walkers_benefiting_pct']:.0f}", RV, f'% walkers gaining shade, {r}')
+        mac(f'jacRev{nm}', f"{p0.loc[(r, 400), 'jaccard_vs_flow']:.2f}", RV, f'Jaccard index with the walking-flow streets, 400 km, {r}')
+    js = p0.xs('simulador_principal', level='rule').jaccard_vs_flow
+    mac('jaccSimFlow', f"{js.min():.2f}--{js.max():.2f}", RV, 'Jaccard index, full-exposure vs walking-flow streets, 100-400 km')
     mac('gapRevBase', f"{p0.gap_base.iloc[0]:.2f}", RV)
     CO = REVD / 'rev_condiciones.csv'
     if CO.exists():
@@ -298,6 +302,8 @@ if RV.exists():
                 mac(f'avFlow{nm}', f'{r_.flujo.iloc[0]:.1f}', CO); mac(f'avSim{nm}', f'{r_.simulador.iloc[0]:.1f}', CO)
                 mac(f'avFlowMzero{nm}', f'{r_.flujoM0.iloc[0]:.1f}', CO, 'principal-model streets evaluated under alternative mobility')
                 mac(f'avRival{nm}', f'{riv[r_.index[0]]:.1f}', CO)
+                mac(f'ratioMzero{nm}', f'{r_.flujoM0.iloc[0] / riv[r_.index[0]]:.1f}', CO, 'principal-model streets / best rival, alternative mobility')
+                mac(f'costMzero{nm}', f'{100 * (1 - r_.flujoM0.iloc[0] / r_.flujo.iloc[0]):.0f}', CO, '% of the benefit lost by planning with the principal mobility model')
 
     MD_ = REVD / 'rev_movilidad_diag.csv'
     if MD_.exists():
@@ -365,6 +371,51 @@ if DSF.exists():
         mac('ecKmRange', f"{E.street_km_treated.min():.0f}--{E.street_km_treated.max():.0f}", CB, 'street km treated across rules')
         tc = pd.read_parquet(MIT / 'arbolado/tramos_calle.parquet').query('gap > 0')
         mac('ecDeficit', '%.0f' % (0.03 * float((tc.length * tc.gap).sum()) / 1000), R2 / 'protocolo_revision2.md', 'km-canopy, 3% of eligible deficit')
+
+# ── variability across seeds and test days (revision_ceus/rev_variabilidad.py) ──
+VR = GS / 'revision_ceus' / 'rev_variabilidad_resumen.csv'
+if VR.exists():
+    sec('Variability of the decision experiment across seeds and test days (principal configuration)')
+    vr = pd.read_csv(VR).set_index('km')
+    mac('varDays', int(vr.loc[400, 'ndays']), VR, 'test days'); mac('varRuns', int(vr.loc[400, 'nruns']), VR, 'day x seed runs')
+    for nm, km in [('', 400), ('Small', 20)]:
+        r = vr.loc[km]
+        mac(f'varDaysWin{nm}', int(r.days_flow_wins), VR, f'test days in which flow beats the best rival, {km} km')
+        mac(f'varRunsWin{nm}', int(r.runs_flow_wins), VR, f'day x seed runs in which flow beats the best rival, {km} km')
+        mac(f'varRatioRange{nm}', f'{r.ratio_min:.2f}--{r.ratio_max:.2f}', VR, f'flow / best rival, range across test days, {km} km')
+    r = vr.loc[400]
+    mac('varFlowDayRange', f'{r.flow_day_min:.1f}--{r.flow_day_max:.1f}', VR, '% averted by flow at 400 km, range across test days')
+    mac('varRivalDayRange', f'{r.rival_day_min:.1f}--{r.rival_day_max:.1f}', VR, f'% averted by the best rival ({r.best_rival}) at 400 km, range across test days')
+    mac('varSeedSd', f'{r.seed_sd_max:.2f}', VR, 'percentage points; SD of % averted across the 3 seeds of a day, largest across rules, 400 km')
+
+# ── round 3: sensitivity analyses requested by the advisor (revision_ceus/rev_ronda3.py, protocolo_ronda3.md) ──
+R3 = GS / 'revision_ceus' / 'ronda3'
+if (R3 / 'ronda3_extra.csv').exists():
+    sec('Round 3: lapse-rate ramp, canopy target and reduced vulnerability index (400 km, test days)')
+    R3R, R3X, R3D = R3 / 'ronda3_resultados.csv', R3 / 'ronda3_extra.csv', R3 / 'ronda3_distribucion.csv'
+    r3 = pd.read_csv(R3R); r3['rule'] = r3.rule.str.replace(r'^simulador_.*', 'simulador', regex=True)
+    x3 = pd.read_csv(R3X, index_col='key').value
+    for a, nm in [('ramp', 'Ramp'), ('t30', 'TargetLow'), ('t70', 'TargetHigh'), ('v2', 'IndexAlt')]:
+        g = r3[r3.analysis == a].set_index('rule').averted_pct
+        riv = g[[r for r in g.index if r.startswith(('SR_', 'aleatorio', 'estatico', 'vulnerabilidad', 'sin_arboles'))]]
+        mac(f'avFlow{nm}', f'{g["flujo"]:.1f}', R3R, f'% averted by flow, {a}')
+        mac(f'avRival{nm}', f'{riv.max():.1f}', R3R, f'% averted by the best static, residential or random rule ({riv.idxmax()}), {a}')
+        mac(f'ratioFlowRival{nm}', f'{g["flujo"] / riv.max():.1f}', R3R, f'flow / best rival, {a}')
+        mac(f'simFlow{nm}', f'{100 * g["simulador"] / g["flujo"]:.0f}', R3R, f'full exposure as % of flow, {a}')
+    mac('rampJaccard', f'{x3["ramp_jaccard_sim"]:.2f}', R3X, 'Jaccard, full-exposure streets under the ramp vs the step')
+    mac('rampCityChange', f'{abs(x3["ramp_base_change_pct"]):.2f}', R3X, '% change of the city burden with the ramp (absolute value)')
+    mac('rampCutRange', f'{neg(x3["ramp_cut_change_min"], 1)}\\% to +{x3["ramp_cut_change_max"]:.1f}\\%', R3X, 'change of the municipal burden with the ramp')
+    for t in (30, 50, 70):
+        mac({30: 'netShareTargetLow', 50: 'netShareTarget', 70: 'netShareTargetHigh'}[t], f'{x3[f"net_share_canopy_ge_{t}"]:.1f}', R3X, f'% of network length with canopy >= {t}%')
+    mac('idxAltBlocks', f'{x3["v2_blocks_changed_pct"]:.0f}', R3X, '% of blocks that change tercile with the reduced index')
+    mac('idxAltOlder', f'{x3["v2_older_changed_pct"]:.0f}', R3X, '% of older adults living in those blocks')
+    mac('idxAltSpearman', f'{x3["v2_spearman"]:.2f}', R3X, 'rank correlation between the original and the reduced index, blocks')
+    ds = pd.read_csv(R3D).set_index(['terciles', 'scen'])
+    for sc, nm in [('v2_hyb_l3', 'HybThree'), ('v2_estatico', 'Stat')]:
+        mac(f'av{nm}IndexAlt', f'{ds.loc[("alternativo", sc), "averted_pct"]:.1f}', R3D, f'% averted, {sc}')
+        mac(f'gap{nm}IndexAlt', f'{ds.loc[("alternativo", sc), "disparity_ratio"]:.2f}', R3D, f'municipal disparity ratio with the reduced terciles, {sc}')
+        mac(f'hv{nm}IndexAlt', f'{ds.loc[("alternativo", sc), "highvuln_benefiting_pct"]:.0f}', R3D, f'% high-vulnerability walkers (reduced terciles) gaining shade, {sc}')
+    mac('gapBaseIndexAlt', f'{ds.loc[("alternativo", "base"), "disparity_ratio"]:.2f}', R3D, 'municipal disparity ratio before planting, reduced terciles')
 
 # ── decomposition (C1) ──
 DC = P1 / 'descomp_resultados.csv'

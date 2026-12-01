@@ -15,8 +15,8 @@ plt.rcParams.update({'font.size': 10,   # drawn at 7.0 in, printed at the 5.4 in
                      'grid.color': '#e6e6e6', 'grid.linewidth': 0.6, 'axes.axisbelow': True, 'legend.frameon': False})
 INK, MUTED = '#222222', '#777777'
 RULES = [('flujo', 'Walking flow (no heat)', '#eb6834'), ('simulador', 'Full exposure (flow + heat)', '#2a78d6'),
-         ('hyb_l3', 'Hybrid: flow × vulnerability (λ=3)', '#4a3aa7'), ('SR_best', 'Best street-level residential', '#1baf7a'),
-         ('estatico', 'Zone-level vulnerability–greenness index', '#eda100'), ('vulnerabilidad', 'Zone-level vulnerability', '#e87ba4'),
+         ('hyb_l3', 'Hybrid flow × vulnerability (λ=3)', '#4a3aa7'), ('SR_best', 'Best street-level residential', '#1baf7a'),
+         ('estatico', 'Zone vulnerability–greenness index', '#eda100'), ('vulnerabilidad', 'Zone vulnerability', '#e87ba4'),
          ('sin_arboles', 'Lowest canopy', '#008300'), ('aleatorio', 'Random', '#9a9a9a')]
 T = pd.read_csv(REV / 'rev_resultados.csv')
 T['rule'] = T.rule.replace({'aleatorio_1': 'aleatorio'}).str.replace(r'^simulador_.*', 'simulador', regex=True)
@@ -57,22 +57,32 @@ from matplotlib.lines import Line2D
 prox = [Line2D([], [], ls='', marker=mk, markersize=np.sqrt(sz), color='#555555', markeredgecolor='white') for mk, sz in FAM.values()]
 ax[0].legend(prox, list(FAM), fontsize=8.5, loc='lower right', bbox_to_anchor=(0.9, 0.0), title='Test family', title_fontsize=9)
 
+# (b) efficiency vs distribution at 400 km, one labelled point per rule (all budgets in Supplementary S11)
 P = T[(T.mob == 'M0') & (T.metric == 'principal') & (T.behav == 'none')].drop_duplicates(['rule', 'km'], keep='last')
-P['rule2'] = P.rule.where(~P.rule.str.startswith('SR_'), 'SR')
-for km, sz in [(100, 14), (200, 26), (400, 44)]:
-    s = P[P.km == km]
-    for r, lab, col in RULES:
-        rr = 'SR' if r == 'SR_best' else r
-        q = s[s.rule2 == rr] if rr != 'hyb_l3' else s[s.rule.isin(['hyb_l1', 'hyb_l3', 'hyb_l10'])]
-        ax[1].scatter(q.burden_averted_pct, q.gap, s=sz, color=col, edgecolor='white', linewidth=0.5, zorder=3, alpha=0.9 if km == 400 else 0.55)
-hb = P[(P.km == 400) & P.rule.isin(['flujo', 'hyb_l1', 'hyb_l3', 'hyb_l10'])].set_index('rule').loc[['flujo', 'hyb_l1', 'hyb_l3', 'hyb_l10']]
-ax[1].plot(hb.burden_averted_pct, hb.gap, color='#4a3aa7', lw=1, zorder=2)
-for r, txt in [('flujo', 'λ=0'), ('hyb_l1', 'λ=1'), ('hyb_l3', 'λ=3'), ('hyb_l10', 'λ=10')]:
-    ax[1].annotate(txt, (hb.loc[r, 'burden_averted_pct'], hb.loc[r, 'gap']), xytext=(4, 3), textcoords='offset points', fontsize=9, color=INK)
+G = P[P.km == 400].set_index('rule')
+srb = G[G.index.str.startswith('SR_')].burden_averted_pct.idxmax()
+hb = G.loc[['flujo', 'hyb_l1', 'hyb_l3', 'hyb_l10']]
+ax[1].plot(hb.burden_averted_pct, hb.gap, color='#4a3aa7', lw=1.4, zorder=1)
+ax[1].scatter(hb.burden_averted_pct[1:], hb.gap[1:], color='#4a3aa7', s=40, edgecolor='white', zorder=3)
+for r, txt in [('hyb_l1', 'λ=1'), ('hyb_l3', 'λ=3'), ('hyb_l10', 'λ=10')]:
+    ax[1].annotate(txt, (G.loc[r, 'burden_averted_pct'], G.loc[r, 'gap']), xytext=(-8, 0), textcoords='offset points',
+                   fontsize=9, color='#4a3aa7', ha='right', va='center')
+ax[1].annotate('hybrid rule', (G.loc['hyb_l1', 'burden_averted_pct'], G.loc['hyb_l1', 'gap']), xytext=(-60, -24),
+               textcoords='offset points', fontsize=9, color='#4a3aa7', ha='right')
+PTS = [('flujo', 'Walking flow', '#eb6834', (8, 2), 'left'), ('simulador', 'Full exposure', '#2a78d6', (8, -4), 'left'),
+       (srb, 'Best street-level residential', '#1baf7a', (8, -1), 'left'), ('estatico', 'Zone vulnerability–greenness index', '#eda100', (8, 0), 'left'),
+       ('vulnerabilidad', 'Zone vulnerability', '#e87ba4', (8, 0), 'left'), ('sin_arboles', 'Lowest canopy', '#008300', (8, -7), 'left'),
+       ('aleatorio', 'Random', '#9a9a9a', (-8, -9), 'right')]
+for r, lab, col, off, ha in PTS:
+    ax[1].scatter(G.loc[r, 'burden_averted_pct'], G.loc[r, 'gap'], color=col, s=55, edgecolor='white', zorder=3)
+    ax[1].annotate(lab, (G.loc[r, 'burden_averted_pct'], G.loc[r, 'gap']), xytext=off, textcoords='offset points',
+                   fontsize=9, color=col, ha=ha, va='center')
 base_gap = P.gap_base.iloc[0]
-ax[1].axhline(base_gap, color=MUTED, lw=0.8, ls='--'); ax[1].text(9.6, base_gap + 0.004, 'no planting', ha='right', fontsize=9, color=MUTED)
-ax[1].set_xlabel('Heat burden averted (%)  →  efficiency'); ax[1].set_ylabel('Municipal disparity ratio after\nplanting (lower = less disparity)')
-fig.text(0.01, 0.50, '(b) Efficiency vs distribution (100/200/400 km)', fontsize=10.5)
+ax[1].axhline(base_gap, color=MUTED, lw=0.8, ls='--'); ax[1].text(10.3, base_gap + 0.006, 'before planting', ha='right', fontsize=9, color=MUTED)
+ax[1].set_xlim(0, 10.5); ax[1].set_ylim(1.15, 1.45)
+ax[1].set_xlabel('Heat burden averted at 400 km (%)  →  more efficient')
+ax[1].set_ylabel('Municipal disparity ratio\n(lower = more equal)')
+fig.text(0.01, 0.50, '(b) Efficiency versus distribution (400 km)', fontsize=10.5)
 FIG.mkdir(parents=True, exist_ok=True)
 fig.savefig(FIG / 'fig_decision.pdf', bbox_inches='tight'); fig.savefig(REV / 'fig_decision.png', dpi=160, bbox_inches='tight')
 print(C.round(2).to_string())

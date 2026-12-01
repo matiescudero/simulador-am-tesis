@@ -20,7 +20,9 @@ MOBS = {'M0': (ROOT / 'artifacts' / 'gran_santiago_1a1_v7' / 'walkers.parquet', 
 ZERO = {'60-69': 0.0, '70-79': 0.0, '80+': 0.0}
 METRICS = {'principal': {}, 'niosh15': dict(older_adult_decrement=1.5), 'niosh0': dict(older_adult_decrement=0.0),
            'u24': dict(threshold_mode='delta', wbgt_umbral_base=24.0, threshold_delta_by_age=ZERO),
-           'u26': dict(threshold_mode='delta', wbgt_umbral_base=26.0, threshold_delta_by_age=ZERO)}
+           'u26': dict(threshold_mode='delta', wbgt_umbral_base=26.0, threshold_delta_by_age=ZERO),
+           # ronda 3 (protocolo_ronda3.md): two-hour linear ramp at each end of the afternoon lapse rate instead of a step
+           'ramp': dict(uhi_beta_by_hour=tuple(-0.0065 * {11: 0.5, 21: 0.5}.get(h, 1.0 if 12 <= h <= 20 else 0.0) for h in range(24)))}
 BEHAV = {'none': {}, 'B1': {'areas_verdes': 0.08, 'comercio': 0.04}, 'B2': {'areas_verdes': 0.16, 'comercio': 0.08}}
 TRAIN = {'ene-2019': '2019-01-26', 'dic-2022': '2022-12-10'}
 TEST = {'feb-2023': '2023-02-08', 'ene/feb-2024': '2024-02-01', 'feb-2025': '2025-02-06'}

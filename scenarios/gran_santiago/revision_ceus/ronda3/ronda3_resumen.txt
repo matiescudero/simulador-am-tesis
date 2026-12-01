@@ -1,0 +1,93 @@
+── Principal (escalón, meta 50%, índice original) ──
+scen
+flujo                  9.29
+simulador_principal    9.26
+hyb_l3                 8.35
+SR_pop_250             2.35
+SR_vuln_250            2.24
+SR_heat_250            2.18
+estatico               1.71
+sin_arboles            1.50
+vulnerabilidad         1.46
+aleatorio_1            1.28
+flujo / mejor rival (SR_pop_250) = 3.95× | exposición completa = 99.6% de flujo
+
+── A. Rampa de dos horas (carga base +0.01% respecto del escalón) ──
+scen
+flujo             9.29
+simulador_ramp    9.26
+SR_pop_250        2.35
+SR_heat_250       2.18
+estatico          1.71
+sin_arboles       1.50
+vulnerabilidad    1.46
+aleatorio_1       1.28
+flujo / mejor rival (SR_pop_250) = 3.95× | exposición completa = 99.6% de flujo
+
+calles de exposición completa (rampa) vs (escalón): Jaccard 0.990
+
+cambio de la carga base por comuna con la rampa: de -2.8% a +0.7%
+
+Red con copa ≥ meta (% del largo): 30%: 7.8, 50%: 2.7, 70%: 0.9
+── B. Meta de copa 30% ──
+scen
+flujo                  5.53
+simulador_principal    5.51
+SR_pop_250             1.43
+estatico               1.01
+sin_arboles            0.93
+vulnerabilidad         0.86
+aleatorio_1            0.73
+flujo / mejor rival (SR_pop_250) = 3.87× | exposición completa = 99.7% de flujo
+
+── B. Meta de copa 70% ──
+scen
+flujo                  12.99
+simulador_principal    12.95
+SR_pop_250              3.26
+estatico                2.38
+sin_arboles             2.12
+vulnerabilidad          2.05
+aleatorio_1             1.79
+flujo / mejor rival (SR_pop_250) = 3.98× | exposición completa = 99.7% de flujo
+
+── C. Índice de vulnerabilidad sin 60+ ni caminata al trabajo ──
+manzanas que cambian de tercil: 18.8% | personas 60+ en esas manzanas: 17.1% | Spearman entre índices: 0.94
+tercil original (filas) vs alternativo (columnas), % de manzanas:
+grp2   alta  baja  media
+grp                     
+alta   28.6   0.2    4.6
+baja    0.0  28.6    4.8
+media   4.7   4.6   24.0
+reglas con el índice alternativo (flujo, exposición completa, SR_pop y referencias no usan el índice):
+scen
+flujo                  9.29
+simulador_principal    9.26
+hyb_l3                 8.23
+SR_pop_250             2.35
+SR_vuln_250            2.18
+SR_heat_250            2.18
+estatico               1.60
+sin_arboles            1.50
+vulnerabilidad         1.36
+aleatorio_1            1.28
+flujo / mejor rival (SR_pop_250) = 3.95× | exposición completa = 99.6% de flujo
+
+razón de disparidad municipal y % de caminantes de alta vulnerabilidad que ganan sombra, según los terciles usados para medir:
+   terciles              scen  disparity_ratio  averted_pct  highvuln_benefiting_pct
+   original              base            1.426          NaN                      NaN
+   original             flujo            1.327        9.293                   62.393
+   original            hyb_l3            1.199        8.347                   69.845
+   original         v2_hyb_l3            1.191        8.233                   67.257
+   original          estatico            1.305        1.707                   14.175
+   original       v2_estatico            1.284        1.599                   15.054
+   original    vulnerabilidad            1.340        1.463                   15.617
+   original v2_vulnerabilidad            1.328        1.363                   14.446
+alternativo              base            1.415          NaN                      NaN
+alternativo             flujo            1.330        9.293                   64.193
+alternativo            hyb_l3            1.193        8.347                   72.021
+alternativo         v2_hyb_l3            1.181        8.233                   71.526
+alternativo          estatico            1.292        1.707                   13.713
+alternativo       v2_estatico            1.275        1.599                   15.748
+alternativo    vulnerabilidad            1.330        1.463                   15.446
+alternativo v2_vulnerabilidad            1.318        1.363                   16.202

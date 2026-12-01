@@ -54,6 +54,12 @@ ax[1].text(0.97, 0.95, f'solid: fit {1000 * bz[0]:.1f} °C km$^{{-1}}$' + '\n' +
 r2e, r2l = np.corrcoef(cells.elev, an)[0, 1] ** 2, np.corrcoef(cells.lst, an)[0, 1] ** 2
 ax[1].set_title(f'(b) Heat Watch vs elevation\n500-m cells, R² = {r2e:.2f}', fontsize=9.5, loc='left')
 ax[2].set_title(f'(c) Heat Watch vs LST\n500-m cells, R² = {r2l:.2f}', fontsize=9.5, loc='left')
+# what LST adds once elevation is known (same cells), shown in the panel so the reader does not read (c) as a rival predictor
+X1 = np.column_stack([np.ones(len(cells)), cells.elev]); X2 = np.column_stack([X1, cells.lst])
+rss = lambda X: np.sum((an - X @ np.linalg.lstsq(X, an, rcond=None)[0]) ** 2)
+d_r2 = (rss(X1) - rss(X2)) / np.sum((an - an.mean()) ** 2)
+ax[2].text(0.03, 0.95, f'LST and elevation are\ncorrelated: once elevation\nis known, LST adds\nonly {d_r2:.3f} to R²', transform=ax[2].transAxes,
+           ha='left', va='top', fontsize=8, color=INK, bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#bbbbbb', lw=0.6))
 plt.tight_layout(); save(fig, 'fig_airtemp')
 
 # ── Figure 5: temporal evaluation ──
@@ -80,7 +86,7 @@ for (k, x), mk in zip(mean_thr.items(), ['*', 'D', 's']):
 ax[1].axhline(-np.log10(0.05), color=MUTED, lw=0.8, ls='--'); ax[1].text(27.9, -np.log10(0.05) + 0.1, 'p = 0.05', ha='right', fontsize=7.5, color=MUTED)
 ax[1].set_xlabel('WBGT threshold (°C; NIOSH variants at their walker-mean value)'); ax[1].set_ylabel('−log$_{10}$ p, index added to $T_{max}$')
 ax[1].set_title('(b) Added information beyond daily $T_{max}$', fontsize=9, loc='left'); ax[1].legend(loc='upper left', fontsize=7.5)
-plt.tight_layout(); save(fig, 'figS_temporal')
+plt.close(fig)   # Figure S1 (figS_temporal) is drawn by figuras_suplemento.py at the printed size of the supplement
 
 # ── Figure 6: timing advice ──
 H = pd.read_csv(MIT / 'resultados_horario.csv').set_index('variante')
