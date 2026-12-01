@@ -33,5 +33,5 @@ ax.legend([Patch(color=COL[k]) for k in ['sim', 'idx', 'both', 'none']],
 x0, y0 = com.total_bounds[2] - 9000, com.total_bounds[1] + 1500
 ax.plot([x0, x0 + 5000], [y0, y0], color='#222222', lw=1.5); ax.text(x0 + 2500, y0 + 600, '5 km', ha='center', fontsize=8.5)
 FIG.mkdir(parents=True, exist_ok=True)
-fig.savefig(FIG / 'fig_map.pdf', bbox_inches='tight', dpi=200); fig.savefig(P1 / 'fig_map.png', dpi=150, bbox_inches='tight')
+fig.savefig(FIG / 'fig_map.pdf', bbox_inches='tight', dpi=600); fig.savefig(P1 / 'fig_map.png', dpi=150, bbox_inches='tight')
 print('ok', n)

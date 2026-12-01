@@ -36,5 +36,5 @@ for ax in axs:                                   # titles at a common height (ma
     fig.text((pos.x0 + pos.x1) / 2, top + 0.02, ax.titletext, ha='center', va='bottom', fontsize=9.5, color='#222222')
 x0, y0 = com.total_bounds[2] - 9000, com.total_bounds[1] + 1500
 axs[0].plot([x0, x0 + 5000], [y0, y0], color='#222222', lw=1.5); axs[0].text(x0 + 2500, y0 + 700, '5 km', ha='center', fontsize=8)
-fig.savefig(FIG / 'fig_streets.pdf', bbox_inches='tight', dpi=200); fig.savefig(REV / 'fig_streets.png', dpi=170, bbox_inches='tight')
+fig.savefig(FIG / 'fig_streets.pdf', bbox_inches='tight', dpi=600); fig.savefig(REV / 'fig_streets.png', dpi=170, bbox_inches='tight')
 print('ok')
